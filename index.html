@@ -266,34 +266,40 @@ const slides=[
 
 // ── 1. TITLE ──────────────────────────────────────────────────────────────
 H`<section class="slide active" style="background:#fff;padding:0;display:flex;flex-direction:column;overflow:hidden;">
-  <div style="display:flex;flex-direction:column;height:100%;">
+  <div style="display:flex;flex-direction:column;height:100%;min-height:0;">
     <!-- college header -->
-    <div style="flex-shrink:0;border-bottom:3px solid #1e3a5f;background:#fff;">
-      <img src="assets/slide1_logo.png" alt="DBIT" style="width:100%;display:block;max-height:26vh;object-fit:contain;object-position:center;"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <div style="display:none;padding:14px 48px;align-items:center;justify-content:center;gap:20px;">
-        <div style="text-align:center;"><div style="font-size:13px;font-weight:800;color:#1e3a5f;">DON BOSCO INSTITUTE OF TECHNOLOGY</div><div style="font-size:11px;color:#5a6b7e;margin-top:2px;">Kumbalagodu, Bengaluru – 560074</div></div>
+    <div style="flex-shrink:0;border-bottom:2px solid #1a3a5c;overflow:hidden;">
+      <img src="assets/slide1_logo.png" alt="DBIT" style="width:100%;display:block;max-height:24vh;object-fit:contain;object-position:center;background:#fff;"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div style="display:none;padding:12px;text-align:center;font-size:11px;font-weight:700;color:#1a3a5c;">
+        Wayanamac Education Trust® &nbsp;|&nbsp; DON BOSCO INSTITUTE OF TECHNOLOGY, Bengaluru<br>
+        <b>Department of Computer Science &amp; Engineering</b>
       </div>
     </div>
-    <!-- project title block -->
-    <div style="flex:0 0 auto;padding:clamp(10px,2.2vh,26px) clamp(40px,5vw,72px);text-align:center;border-bottom:1px solid #e8eef5;background:#fff;">
-      <div style="font-size:clamp(10px,1vw,12px);font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#3b82f6;margin-bottom:6px;">Interdisciplinary Project Based Learning &nbsp;·&nbsp; Course Code: B25PRJ28</div>
-      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(36px,5.2vw,70px);font-weight:700;color:#1e293b;line-height:1.02;letter-spacing:-.02em;">SpendWise</h1>
-      <p style="font-size:clamp(14px,1.5vw,20px);color:#475569;margin-top:5px;font-style:italic;font-family:'Playfair Display',serif;">Smart Personal Finance Management Platform</p>
+    <!-- title block -->
+    <div style="flex-shrink:0;padding:clamp(10px,2vh,22px) 0;text-align:center;border-bottom:1px solid #e0e6ed;">
+      <div style="font-size:clamp(10px,1.1vw,13px);font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#1a3a5c;margin-bottom:10px;">Interdisciplinary Project Based Learning &nbsp;·&nbsp; B25PRJ28</div>
+      <h1 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,4.8vw,66px);font-weight:700;color:#1a3a5c;margin:0;line-height:1.05;">SpendWise</h1>
+      <p style="font-size:clamp(13px,1.35vw,18px);color:#5a6b7e;margin:6px 0 0;font-style:italic;font-family:'Playfair Display',serif;">Smart Personal Finance Management Platform</p>
     </div>
-    <!-- team + guide — takes all remaining space, vertically centred -->
+    <!-- team + guide -->
     <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;">
-      <div style="padding:clamp(10px,2vh,22px) clamp(28px,3vw,52px);border-right:1px solid #e8eef5;display:flex;flex-direction:column;justify-content:center;">
-        <div style="font-size:9px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;">Project Team Members</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;">
-          ${[['Lekhan H R','1DB25CS098'],['Kushaal Gopinath','1DB25CS089'],['Manish B','1DB25CS106'],['Mallikarjun','1DB25CS102'],['Naveen Kumar','1DB25CS114'],['Kushal V N','1DB25CS090']].map(([n,u])=>`<div><div style="font-size:clamp(13px,1.2vw,16px);font-weight:700;color:#1e293b;">${n}</div><div style="font-size:11px;color:#94a3b8;font-weight:600;">${u}</div></div>`).join('')}
+      <div style="padding:clamp(10px,2vh,22px) clamp(20px,3vw,48px);border-right:1px solid #e0e6ed;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:12px;">Project Team Members</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px 22px;">
+          ${[['Lekhan H R','1DB25CS098'],['Kushaal Gopinath','1DB25CS089'],['Manish B','1DB25CS106'],['Mallikarjun','1DB25CS102'],['Naveen Kumar','1DB25CS114'],['Kushal V N','1DB25CS090']].map(([n,u])=>`<div><div style="font-size:clamp(13px,1.2vw,16px);font-weight:700;color:#1a3a5c;">${n}</div><div style="font-size:10px;color:#8aa4be;font-weight:700;">${u}</div></div>`).join('')}
         </div>
       </div>
-      <div style="padding:clamp(10px,2vh,22px) clamp(28px,3vw,52px);display:flex;flex-direction:column;justify-content:center;">
-        <div style="font-size:9px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;">Under the Guidance of</div>
-        <div style="font-size:clamp(17px,1.8vw,24px);font-weight:700;color:#1e293b;">Prof. Komala D</div>
-        <div style="font-size:clamp(12px,1.15vw,15px);color:#475569;margin-top:8px;line-height:1.8;">Associate Professor<br>Dept. of Computer Science &amp; Engineering<br>Don Bosco Institute of Technology<br>Kumbalagodu, Bengaluru – 560074</div>
-        <div style="margin-top:12px;font-size:11px;font-weight:700;color:#3b82f6;letter-spacing:.1em;">Academic Year 2025 – 2026</div>
+      <div style="padding:clamp(10px,2vh,22px) clamp(20px,3vw,48px);display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:12px;">Guided By</div>
+        <div style="font-size:clamp(16px,1.7vw,22px);font-weight:700;color:#1a3a5c;">Prof. Komala D</div>
+        <div style="font-size:clamp(12px,1.1vw,14px);color:#5a6b7e;margin-top:7px;line-height:1.8;">
+          Associate Professor<br>
+          Dept. of Computer Science &amp; Engineering<br>
+          Don Bosco Institute of Technology<br>
+          Kumbalagodu, Bengaluru – 560074
+        </div>
+        <div style="margin-top:14px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#1a3a5c;">Academic Year 2025–2026</div>
       </div>
     </div>
   </div>
@@ -374,7 +380,7 @@ H`<section class="slide">
 </section>`,
 
 // ── 6. LITERATURE SURVEY ──────────────────────────────────────────────────
-H`<section class="slide" style="align-content:start;padding-top:clamp(72px,7vh,90px);">
+H`<section class="slide">
   <span class="kicker fade d1">Slide 06</span>
   <h2 class="fade d2">Literature Survey</h2>
   <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin-bottom:6px;" class="fade d3">Existing Solutions &amp; Limitations</div>
@@ -534,7 +540,7 @@ H`<section class="slide">
 
 
 // ── 10. IMPLEMENTATION ────────────────────────────────────────────────────
-H`<section class="slide" style="align-content:start;padding-top:clamp(72px,7vh,90px);">
+H`<section class="slide">
   <span class="kicker fade d1">Slide 10</span>
   <h2 class="fade d2">Implementation</h2>
   <div class="grid2 fade d3" style="gap:20px;align-items:start;">
@@ -546,14 +552,10 @@ H`<section class="slide" style="align-content:start;padding-top:clamp(72px,7vh,9
     </div>
     <div>
       <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin-bottom:8px;">Hardware / Software Components</div>
-      <div class="card" style="padding:14px 16px;margin-bottom:10px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-          ${[['Frontend','React Native + Expo'],['Language','TypeScript'],['Auth','Firebase Auth'],['Database','Firebase Realtime DB'],['AI Engine','LLaMA 3.3 70B / Groq'],['Notifications','Expo Notifications'],['Build','EAS Build'],['Hosting','Vercel + GitHub'],['Charts','react-native-chart-kit'],['Navigation','Expo Router']].map(([k,v])=>`<div style="padding:6px 8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);"><div style="font-size:10px;color:var(--muted);font-weight:600;">${k}</div><div style="font-size:12px;font-weight:700;color:var(--white);">${v}</div></div>`).join('')}
+      <div class="card" style="padding:14px 16px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          ${[['Frontend','React Native + Expo'],['Language','TypeScript'],['Auth','Firebase Auth'],['Database','Firebase Realtime DB'],['AI Engine','LLaMA 3.3 70B / Groq'],['Notifications','Expo Notifications'],['Build','EAS Build'],['Hosting','Vercel + GitHub'],['Charts','react-native-chart-kit'],['Navigation','Expo Router']].map(([k,v])=>`<div style="padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);"><div style="font-size:10px;color:var(--muted);font-weight:600;">${k}</div><div style="font-size:13px;font-weight:700;color:var(--white);">${v}</div></div>`).join('')}
         </div>
-      </div>
-      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin-bottom:6px;">Screenshots / Prototype</div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
-        ${[['dashboard','Dashboard'],['transactions','Transactions'],['budget','Budget'],['reports','Reports']].map(([n,l])=>`<div style="border:1px solid rgba(59,130,246,.2);border-radius:4px;overflow:hidden;"><div style="height:72px;background:rgba(15,23,42,.8);position:relative;"><img src="assets/screenshots/${n}.png" alt="${l}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" onerror="this.style.display='none'"></div><div style="padding:4px 6px;font-size:10px;font-weight:700;color:var(--blue-xl);text-align:center;">${l}</div></div>`).join('')}
       </div>
     </div>
   </div>
@@ -666,7 +668,7 @@ H`<section class="slide">
 </section>`,
 
 // ── 15. INNOVATION & INTERDISCIPLINARY ───────────────────────────────────
-H`<section class="slide" style="align-content:start;padding-top:clamp(72px,7vh,90px);">
+H`<section class="slide">
   <span class="kicker fade d1">Slide 15</span>
   <h2 class="fade d2">Innovation &amp; Interdisciplinary Contribution</h2>
   <div class="grid2 fade d3" style="gap:22px;align-items:start;margin-top:6px;">
