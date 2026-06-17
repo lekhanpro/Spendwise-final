@@ -259,40 +259,40 @@ const slides=[
 
 
 // ── 1. TITLE ──────────────────────────────────────────────────────────────
-H`<section class="slide title-s active" style="background:#fff;padding:0;display:flex;flex-direction:column;overflow:hidden;">
-  <!-- college header - fixed height -->
-  <div style="flex:0 0 auto;border-bottom:2px solid #1a3a5c;overflow:hidden;max-height:28vh;">
-    <img src="assets/slide1_logo.png" alt="DBIT" style="width:100%;display:block;height:28vh;object-fit:contain;object-position:center;background:#fff;"
+H`<section class="slide title-s active" style="background:#fff;padding:0;padding-top:clamp(40px,4.5vh,56px);padding-bottom:clamp(52px,5.5vh,66px);display:flex;flex-direction:column;overflow:hidden;">
+  <!-- college header -->
+  <div style="flex:0 0 auto;border-bottom:2px solid #1a3a5c;overflow:hidden;">
+    <img src="assets/slide1_logo.png" alt="DBIT" style="width:100%;display:block;max-height:22vh;object-fit:contain;object-position:center;background:#fff;"
       onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-    <div style="display:none;padding:12px;text-align:center;font-size:11px;font-weight:700;color:#1a3a5c;">
+    <div style="display:none;padding:10px;text-align:center;font-size:11px;font-weight:700;color:#1a3a5c;">
       Wayanamac Education Trust® &nbsp;|&nbsp; DON BOSCO INSTITUTE OF TECHNOLOGY, Bengaluru<br>
       <b>Department of Computer Science &amp; Engineering</b>
     </div>
   </div>
-  <!-- title block - fixed height -->
-  <div style="flex:0 0 auto;padding:clamp(8px,1.5vh,18px) 0;text-align:center;border-bottom:1px solid #e0e6ed;">
-    <div style="font-size:clamp(10px,1.1vw,13px);font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#1a3a5c;margin-bottom:8px;">Interdisciplinary Project Based Learning &nbsp;·&nbsp; B25PRJ28</div>
-    <h1 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,4.5vw,62px);font-weight:700;color:#1a3a5c;margin:0;line-height:1.05;">SpendWise</h1>
-    <p style="font-size:clamp(12px,1.3vw,17px);color:#5a6b7e;margin:5px 0 0;font-style:italic;font-family:'Playfair Display',serif;">Smart Personal Finance Management Platform</p>
+  <!-- project title -->
+  <div style="flex:0 0 auto;padding:clamp(8px,1.4vh,16px) 0;text-align:center;border-bottom:1px solid #e0e6ed;">
+    <div style="font-size:clamp(10px,1vw,12px);font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#1a3a5c;margin-bottom:6px;">Interdisciplinary Project Based Learning &nbsp;·&nbsp; B25PRJ28</div>
+    <h1 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,4.2vw,58px);font-weight:700;color:#1a3a5c;margin:0;line-height:1.05;">SpendWise</h1>
+    <p style="font-size:clamp(12px,1.25vw,16px);color:#5a6b7e;margin:4px 0 0;font-style:italic;font-family:'Playfair Display',serif;">Smart Personal Finance Management Platform</p>
   </div>
-  <!-- team + guide - takes all remaining space -->
+  <!-- team + guide -->
   <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;">
-    <div style="padding:clamp(10px,2vh,24px) clamp(20px,3vw,48px);border-right:1px solid #e0e6ed;display:flex;flex-direction:column;justify-content:center;">
-      <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:12px;">Project Team Members</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;">
-        ${[['Lekhan H R','1DB25CS098'],['Kushaal Gopinath','1DB25CS089'],['Manish B','1DB25CS106'],['Mallikarjun','1DB25CS102'],['Naveen Kumar','1DB25CS114'],['Kushal V N','1DB25CS090']].map(([n,u])=>`<div><div style="font-size:clamp(13px,1.2vw,16px);font-weight:700;color:#1a3a5c;">${n}</div><div style="font-size:10px;color:#8aa4be;font-weight:700;">${u}</div></div>`).join('')}
+    <div style="padding:clamp(8px,1.8vh,20px) clamp(18px,2.8vw,44px);border-right:1px solid #e0e6ed;display:flex;flex-direction:column;justify-content:center;">
+      <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:10px;">Project Team Members</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;">
+        ${[['Lekhan H R','1DB25CS098'],['Kushaal Gopinath','1DB25CS089'],['Manish B','1DB25CS106'],['Mallikarjun','1DB25CS102'],['Naveen Kumar','1DB25CS114'],['Kushal V N','1DB25CS090']].map(([n,u])=>`<div><div style="font-size:clamp(12px,1.1vw,15px);font-weight:700;color:#1a3a5c;">${n}</div><div style="font-size:10px;color:#8aa4be;font-weight:700;">${u}</div></div>`).join('')}
       </div>
     </div>
-    <div style="padding:clamp(10px,2vh,24px) clamp(20px,3vw,48px);display:flex;flex-direction:column;justify-content:center;">
-      <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:12px;">Guided By</div>
-      <div style="font-size:clamp(16px,1.7vw,22px);font-weight:700;color:#1a3a5c;">Prof. Komala D</div>
-      <div style="font-size:clamp(12px,1.1vw,14px);color:#5a6b7e;margin-top:7px;line-height:1.8;">
+    <div style="padding:clamp(8px,1.8vh,20px) clamp(18px,2.8vw,44px);display:flex;flex-direction:column;justify-content:center;">
+      <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:10px;">Guided By</div>
+      <div style="font-size:clamp(15px,1.6vw,21px);font-weight:700;color:#1a3a5c;">Prof. Komala D</div>
+      <div style="font-size:clamp(11px,1.05vw,14px);color:#5a6b7e;margin-top:6px;line-height:1.75;">
         Associate Professor<br>
         Dept. of Computer Science &amp; Engineering<br>
         Don Bosco Institute of Technology<br>
         Kumbalagodu, Bengaluru – 560074
       </div>
-      <div style="margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#1a3a5c;">Academic Year 2025–2026</div>
+      <div style="margin-top:10px;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#1a3a5c;">Academic Year 2025–2026</div>
     </div>
   </div>
 </section>`,
