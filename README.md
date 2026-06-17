@@ -4,6 +4,16 @@ This repository contains the template-matched SpendWise presentation webpage for
 
 The page is built as a static `index.html` deck matching the provided academic PPTX template style: white slides, centered headings, simple bullets, and clean academic typography.
 
+## PowerPoint Deck
+
+The redesigned glassmorphism finance PPTX is available at:
+
+```text
+outputs/SpendWise_Glassmorphism_IPBL_Presentation.pptx
+```
+
+It uses the uploaded template's content sequence, keeps the old first-page style, and applies a premium finance glass theme to the remaining slides.
+
 ## Run Locally
 
 ```powershell
