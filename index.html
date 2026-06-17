@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpendWise - IPBL Presentation</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff;color:#000}
+body{font-family:Aptos,Calibri,Arial,sans-serif}
+.deck{position:relative;width:100vw;height:100vh;background:#fff}
+.slide{position:absolute;inset:0;display:none;width:100%;height:100%;padding:76px 96px 72px;background:#fff}
+.slide.active{display:block}
+h1,h2{margin:0;text-align:center;font-weight:400;line-height:1.12;color:#000}
+h1{font-size:52px}
+h2{font-size:36px}
+.content{margin-top:58px}
+ul{margin:0;padding-left:34px;font-size:34px;line-height:1.42}
+li{margin:0 0 12px;padding-left:16px}
+li::marker{font-size:.78em}
+ul ul{list-style:none;margin:10px 0 0 52px;padding:0;font-size:29px;line-height:1.45}
+ul ul li{margin:8px 0;padding-left:0}
+ul ul li::before{content:"- ";margin-right:8px}
+.compact ul{font-size:29px}
+.compact ul ul{font-size:24px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:54px;margin-top:50px}
+.two-col ul{font-size:28px}
+.two-col ul ul{font-size:23px}
+table{width:100%;border-collapse:collapse;margin-top:42px;font-size:19px}
+th,td{border:1px solid #000;padding:10px 12px;text-align:left;vertical-align:top}
+th{font-weight:700}
+.diagram{margin:44px auto 0;width:min(1040px,88vw);height:260px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.box{border:2px solid #000;padding:18px 16px;min-width:145px;text-align:center;font-size:21px;line-height:1.25}
+.arrow{font-size:30px}
+@media(max-width:900px){
+  .slide{padding:58px 34px 64px;overflow-y:auto}
+  h1{font-size:40px}h2{font-size:32px}
+  ul{font-size:25px}.compact ul{font-size:23px}ul ul{font-size:20px;margin-left:22px}
+  .two-col{grid-template-columns:1fr;gap:20px}
+  .diagram{flex-direction:column;height:auto}.arrow{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<section class="slide active">
+  <h1>SpendWise</h1>
+  <div class="content">
+    <ul>
+      <li>Smart Personal Finance Management Platform
+        <ul>
+          <li>Team Members: Lekhan H R, Kushaal Gopinath, Manish B, Mallikarjun, Naveen Kumar, Kushal V N</li>
+          <li>Guide: Prof. Komala D</li>
+          <li>Department of Computer Science and Engineering | DBIT | 2025-26</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Content</h2>
+  <div class="two-col">
+    <ul>
+      <li>Introduction</li>
+      <li>Need and Significance</li>
+      <li>Problem Statement</li>
+      <li>Objectives</li>
+      <li>Expected Outcomes</li>
+      <li>Literature Survey</li>
+    </ul>
+    <ul>
+      <li>Proposed System</li>
+      <li>Methodology and Workflow</li>
+      <li>Architecture</li>
+      <li>Implementation and Results</li>
+      <li>Future Enhancements</li>
+      <li>References</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Introduction</h2>
+  <div class="content">
+    <ul>
+      <li>SpendWise is a personal finance management platform
+        <ul>
+          <li>Tracks income and expenses</li>
+          <li>Shows budgets, goals, and reports</li>
+          <li>Supports basic AI-based financial guidance</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Need of the Project</h2>
+  <div class="content">
+    <ul>
+      <li>Students and young earners need simple money tracking
+        <ul>
+          <li>Manual tracking is slow and error-prone</li>
+          <li>Spending patterns are hard to understand</li>
+          <li>Budget and goal progress is often unclear</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Significance</h2>
+  <div class="content">
+    <ul>
+      <li>SpendWise improves financial awareness
+        <ul>
+          <li>Turns daily transactions into clear summaries</li>
+          <li>Encourages budgeting and saving habits</li>
+          <li>Connects computer science with real-life finance</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Problem Statement</h2>
+  <div class="content compact">
+    <ul>
+      <li>Young users lack one simple platform to manage personal finance
+        <ul>
+          <li>Income, expenses, budgets, and goals are scattered</li>
+          <li>Existing tools may be paid, complex, or limited</li>
+          <li>Users need clear insights without bank linking</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Objectives</h2>
+  <div class="content">
+    <ul>
+      <li>Track income, expenses, budgets, and savings goals</li>
+      <li>Generate AI health scores, insights, and weekly summaries</li>
+      <li>Teach basic saving, budgeting, and investing concepts</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Expected Outcomes</h2>
+  <div class="content compact">
+    <ul>
+      <li>A working web and mobile-ready finance platform
+        <ul>
+          <li>Dashboard for balance, income, and expenses</li>
+          <li>Transactions, budgets, goals, reports, and AI assistant</li>
+          <li>Simple interface suitable for students</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Literature Survey</h2>
+  <table>
+    <thead><tr><th>Existing Method</th><th>Use</th><th>Limitation</th></tr></thead>
+    <tbody>
+      <tr><td>Manual Notes</td><td>Basic record keeping</td><td>No charts or automation</td></tr>
+      <tr><td>Spreadsheets</td><td>Custom calculations</td><td>Requires manual updates</td></tr>
+      <tr><td>Payment Apps</td><td>Transaction history</td><td>Limited budgeting and learning</td></tr>
+      <tr><td>Finance Apps</td><td>Budget tracking</td><td>May be paid or complex</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>Research Gap</h2>
+  <div class="content">
+    <ul>
+      <li>Existing solutions do not fully support students
+        <ul>
+          <li>Tracking and learning are usually separate</li>
+          <li>AI insights are often unavailable in free tools</li>
+          <li>Many tools depend on bank account linking</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Existing System</h2>
+  <div class="content">
+    <ul>
+      <li>Common systems include notebooks, spreadsheets, and payment histories
+        <ul>
+          <li>Useful for simple records</li>
+          <li>Not suitable for complete financial planning</li>
+          <li>Limited support for goals and insights</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Limitations</h2>
+  <div class="content">
+    <ul>
+      <li>Limitations of existing systems
+        <ul>
+          <li>Time-consuming manual entry</li>
+          <li>No personalized suggestions</li>
+          <li>No beginner-friendly investment learning</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Proposed System</h2>
+  <div class="content">
+    <ul>
+      <li>SpendWise provides one organized finance platform
+        <ul>
+          <li>Records transactions and categories</li>
+          <li>Tracks budgets and savings goals</li>
+          <li>Provides charts, reports, and AI guidance</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Features</h2>
+  <div class="two-col compact">
+    <ul>
+      <li>Authentication</li>
+      <li>Dashboard</li>
+      <li>Transactions</li>
+      <li>Budgets</li>
+      <li>Goals</li>
+    </ul>
+    <ul>
+      <li>Reports</li>
+      <li>AI Assistant</li>
+      <li>Financial Scorecard</li>
+      <li>Investment Learning</li>
+      <li>Notifications</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Methodology / Working Principle</h2>
+  <div class="content">
+    <ul>
+      <li>Step-by-step working process
+        <ul>
+          <li>User logs in and adds transaction details</li>
+          <li>System stores and categorizes financial data</li>
+          <li>Dashboard, reports, and AI insights are generated</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>System Workflow</h2>
+  <div class="diagram">
+    <div class="box">Login</div><div class="arrow">→</div>
+    <div class="box">Add Data</div><div class="arrow">→</div>
+    <div class="box">Store</div><div class="arrow">→</div>
+    <div class="box">Analyze</div><div class="arrow">→</div>
+    <div class="box">Report</div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>System Architecture</h2>
+  <div class="diagram">
+    <div class="box">Frontend</div><div class="arrow">→</div>
+    <div class="box">Firebase Auth</div><div class="arrow">→</div>
+    <div class="box">Database</div><div class="arrow">→</div>
+    <div class="box">Analytics / AI</div><div class="arrow">→</div>
+    <div class="box">User Insights</div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Technologies Used</h2>
+  <table>
+    <thead><tr><th>Technology</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>React / React Native</td><td>User interface and app structure</td></tr>
+      <tr><td>Firebase</td><td>Authentication and realtime database</td></tr>
+      <tr><td>Recharts</td><td>Visual reports and charts</td></tr>
+      <tr><td>Groq AI API</td><td>AI assistant and financial insights</td></tr>
+      <tr><td>Vercel / GitHub Actions</td><td>Deployment workflow</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>Implementation</h2>
+  <div class="content compact">
+    <ul>
+      <li>Core modules were implemented as separate sections
+        <ul>
+          <li>Authentication, dashboard, transactions, budgets, and goals</li>
+          <li>Reports, AI assistant, settings, and investment learning</li>
+          <li>Responsive layout for web and mobile access</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Results & Analysis</h2>
+  <div class="content compact">
+    <ul>
+      <li>SpendWise prototype was successfully developed
+        <ul>
+          <li>Users can track financial activity in one place</li>
+          <li>Charts and summaries improve understanding</li>
+          <li>AI assistant supports simple finance awareness</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Interdisciplinary Learning Outcomes</h2>
+  <div class="content compact">
+    <ul>
+      <li>The project combines multiple learning areas
+        <ul>
+          <li>Computer science: UI, database, authentication, deployment</li>
+          <li>Finance: budgeting, saving, investing, financial literacy</li>
+          <li>Design: dashboard layout, charts, and user experience</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Conclusion</h2>
+  <div class="content">
+    <ul>
+      <li>SpendWise helps users track, understand, and improve finances
+        <ul>
+          <li>All three objectives were achieved</li>
+          <li>The project is suitable for student financial awareness</li>
+          <li>The platform can be improved with more automation</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Future Enhancements</h2>
+  <div class="content compact">
+    <ul>
+      <li>Enhancements possible
+        <ul>
+          <li>Bank statement import and automatic categorization</li>
+          <li>Expense prediction and reminder system</li>
+          <li>Export reports as PDF or Excel</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>References</h2>
+  <div class="content compact">
+    <ul>
+      <li>Firebase, React, Vercel, Recharts, and Groq AI documentation</li>
+      <li>SEBI Investor Education, Zerodha Varsity, and Investopedia</li>
+      <li>ET Money and Value Research finance learning resources</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Thank You / Q&A</h2>
+  <div class="content">
+    <ul>
+      <li>Thank You
+        <ul>
+          <li>We welcome your questions</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let current=0;
+function show(index){
+  if(index<0||index>=slides.length) return;
+  slides[current].classList.remove('active');
+  current=index;
+  slides[current].classList.add('active');
+  history.replaceState(null,'',`?slide=${current+1}`);
+}
+const startSlide=Number(new URLSearchParams(location.search).get('slide')||1)-1;
+if(startSlide>0&&startSlide<slides.length) show(startSlide);
+document.addEventListener('keydown',event=>{
+  if(['ArrowRight','PageDown',' '].includes(event.key)){event.preventDefault();show(current+1)}
+  if(['ArrowLeft','PageUp'].includes(event.key)){event.preventDefault();show(current-1)}
+});
+document.addEventListener('click',event=>{
+  if(event.clientX>innerWidth/2) show(current+1); else show(current-1);
+});
+</script>
+</body>
+</html>
