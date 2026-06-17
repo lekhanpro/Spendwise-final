@@ -1,123 +1,614 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>SpendWise — IPBL Final Presentation</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --navy:#1a3a5c;--ink:#0f1f35;--muted:#5a6b7e;--line:#d6dee8;
-  --soft:#eef3f9;--bg:#f4f7fb;--accent:#1a3a5c;--teal:#0d7a6e;
-  --shadow:0 24px 60px rgba(15,31,53,.12);
+  --navy:#071922;--deep:#0a2a2f;
+  --panel:rgba(255,255,255,.12);--panel-s:rgba(255,255,255,.18);
+  --line:rgba(255,255,255,.22);--line-s:rgba(255,255,255,.12);
+  --white:#fff;--muted:#b5c9c2;
+  --em:#00b985;--mint:#9ef7d0;--cyan:#69d7ff;--gold:#f5c75b;--orange:#ff9f43;
+  --shadow:0 30px 90px rgba(0,0,0,.28);
+  --ease:cubic-bezier(.22,1,.36,1);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-.wrap{max-width:960px;margin:0 auto;padding:0 24px}
-header{background:#fff;border-bottom:3px solid var(--navy)}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0;font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
-.hero{background:#fff;padding:54px 0 60px;text-align:center;box-shadow:var(--shadow)}
-.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--navy);border:1px solid var(--line);padding:7px 16px;border-radius:99px;margin-bottom:22px}
-h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(38px,6vw,68px);color:var(--navy);line-height:1.02;letter-spacing:-.02em}
-.sub{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(17px,2vw,24px);color:var(--muted);margin-top:14px}
-.dl{display:inline-flex;align-items:center;gap:12px;margin-top:34px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:16px 30px;border-radius:8px;box-shadow:0 14px 30px rgba(26,58,92,.28);transition:transform .18s ease}
-.dl:hover{transform:translateY(-2px)}
-.dl small{display:block;font-size:11px;font-weight:600;opacity:.8;letter-spacing:.04em}
-.alt{margin-top:16px;font-size:13px;color:var(--muted)}
-.alt a{color:var(--navy);font-weight:600}
-section{padding:48px 0}
-h2{font-family:"Playfair Display",serif;font-size:30px;color:var(--navy);margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.cell{background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);padding:14px 16px;font-size:14px;font-weight:600;color:var(--ink)}
-.cell span{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.1em}
-.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px;box-shadow:var(--shadow)}
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:14px}
-.person b{color:var(--ink)}.person span{color:var(--muted);font-size:12px;font-weight:700}
-.meta{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.meta b{color:var(--ink)}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.links a{flex:1;min-width:220px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px;text-decoration:none;color:var(--navy);font-weight:700;font-size:14px}
-.links a small{display:block;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-footer{background:var(--navy);color:#c8d8e8;text-align:center;padding:30px 0;font-size:13px}
-footer b{color:#fff}
+*{box-sizing:border-box;}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy);color:var(--white);}
+body{font-family:Inter,system-ui,sans-serif;}
+h1,h2,h3,h4,p{margin:0;}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1;}
+/* ── topbar ── */
+.topbar{position:fixed;top:28px;left:80px;right:80px;display:flex;justify-content:space-between;z-index:30;pointer-events:none;}
+.brand,.count{font-size:11px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:18px;}
+/* ── stage ── */
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden;}
+/* ── slide ── */
+.slide{
+  position:absolute;inset:0;
+  padding:clamp(88px,9vh,114px) clamp(56px,6vw,92px) clamp(78px,8vh,98px);
+  display:grid;align-content:center;gap:22px;
+  opacity:0;visibility:hidden;
+  transform:translateY(22px) scale(.993);
+  transition:opacity 500ms var(--ease),transform 600ms var(--ease),visibility 0s linear 600ms;
+  background:
+    radial-gradient(circle at 78% 13%,rgba(0,185,133,.22),transparent 22%),
+    radial-gradient(circle at 16% 86%,rgba(105,215,255,.16),transparent 22%),
+    linear-gradient(135deg,var(--navy) 0%,var(--deep) 50%,#123f3c 100%);
+}
+.slide::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
+  background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:54px 54px;
+}
+.slide::after{
+  content:"";position:absolute;
+  inset:clamp(76px,8vh,104px) clamp(38px,4.5vw,68px) clamp(68px,7vh,86px);
+  border:1px solid rgba(255,255,255,.14);pointer-events:none;
+  background:
+    linear-gradient(var(--em),var(--em)) top left/22px 2px no-repeat,
+    linear-gradient(var(--em),var(--em)) top left/2px 22px no-repeat,
+    linear-gradient(var(--em),var(--em)) top right/22px 2px no-repeat,
+    linear-gradient(var(--em),var(--em)) top right/2px 22px no-repeat,
+    linear-gradient(var(--em),var(--em)) bottom left/22px 2px no-repeat,
+    linear-gradient(var(--em),var(--em)) bottom left/2px 22px no-repeat,
+    linear-gradient(var(--em),var(--em)) bottom right/22px 2px no-repeat,
+    linear-gradient(var(--em),var(--em)) bottom right/2px 22px no-repeat;
+}
+.slide>*{position:relative;z-index:1;}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity 460ms var(--ease),transform 540ms var(--ease);}
+.slide.exit{transform:translateY(-22px) scale(.993);}
+/* ── glass cards ── */
+.card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);padding:20px;}
+.card p,.card li{color:var(--muted);font-size:14px;line-height:1.6;}
+/* ── kicker ── */
+.kicker{display:inline-flex;align-items:center;gap:16px;color:var(--em);font-size:11px;font-weight:700;letter-spacing:.46em;text-transform:uppercase;}
+.kicker:before{content:"";width:32px;height:2px;border-radius:99px;background:currentColor;}
+/* ── headings ── */
+h2{font-size:clamp(36px,4.8vw,66px);letter-spacing:-.02em;}
+h3{font-size:clamp(20px,2vw,28px);line-height:1.15;}
+h4{font-size:15px;}
+/* ── lead ── */
+.lead{color:rgba(255,255,255,.75);font-size:clamp(16px,1.5vw,21px);line-height:1.6;max-width:800px;}
+/* ── grids ── */
+.grid2{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,60px);align-items:center;}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+/* ── stat cards ── */
+.stat .num{color:var(--em);font-size:44px;font-weight:900;letter-spacing:-.06em;}
+.stat b{display:block;margin:7px 0 5px;color:var(--white);}
+/* ── info list ── */
+.info{border-left:5px solid var(--em);padding:18px 20px;background:rgba(0,185,133,.08);display:flex;flex-direction:column;gap:10px;}
+.info li{display:flex;gap:9px;font-weight:600;font-size:14px;color:rgba(255,255,255,.85);}
+.info li:before{content:"";width:6px;height:6px;margin-top:7px;border-radius:50%;background:var(--em);flex:0 0 auto;}
+ul.info{list-style:none;padding-left:0;margin:0;}
+/* ── tag / chip ── */
+.tag{padding:5px 9px;border:1px solid rgba(255,255,255,.2);color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
+.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+/* ── type card ── */
+.type{min-height:240px;display:flex;flex-direction:column;justify-content:space-between;}
+.type .num{font-size:50px;font-weight:900;letter-spacing:-.08em;color:var(--em);}
+/* ── step ── */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.step{min-height:190px;display:flex;flex-direction:column;gap:12px;}
+.stepnum{width:40px;height:40px;display:grid;place-items:center;background:rgba(0,185,133,.2);color:var(--em);font-weight:900;font-size:15px;}
+/* ── table ── */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl thead th{background:rgba(0,185,133,.25);color:var(--white);text-align:left;padding:10px 13px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;border-bottom:1px solid rgba(255,255,255,.2);}
+.tbl tbody td{padding:9px 13px;border-bottom:1px solid rgba(255,255,255,.08);color:var(--muted);line-height:1.4;vertical-align:top;}
+.tbl tbody tr:nth-child(even) td{background:rgba(255,255,255,.04);}
+/* ── win badge ── */
+.win{padding:4px 9px;background:rgba(0,185,133,.18);color:var(--em);font-size:11px;font-weight:900;}
+/* ── problem box ── */
+.pbox{border-left:4px solid var(--em);padding:18px 22px;background:rgba(0,185,133,.08);border-top:1px solid rgba(255,255,255,.1);border-right:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);font-size:16px;line-height:1.6;color:rgba(255,255,255,.85);}
+/* ── matrix rows ── */
+.matrix{display:grid;gap:8px;}
+.mrow{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:10px;align-items:center;padding:12px 16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);}
+.mrow.head{background:transparent;border:0;padding-top:0;color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;}
+/* ── fade-in stagger ── */
+.fade{opacity:0;transform:translateY(16px);transition:opacity 500ms var(--ease),transform 500ms var(--ease);}
+.active .fade{opacity:1;transform:none;}
+.d1{transition-delay:70ms;}.d2{transition-delay:140ms;}.d3{transition-delay:210ms;}.d4{transition-delay:280ms;}
+/* ── nav ── */
+.nav{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:12px 24px;background:rgba(7,25,34,.82);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);box-shadow:var(--shadow);z-index:30;}
+.nav::after{content:"FINANCE EDITION";color:rgba(255,255,255,.35);font-size:10px;font-weight:700;letter-spacing:.34em;padding-left:18px;border-left:1px solid rgba(255,255,255,.18);}
+.nav button{border:0;width:26px;height:26px;background:transparent;color:rgba(255,255,255,.45);font-size:20px;cursor:pointer;transition:transform 160ms ease,color 160ms ease;}
+.nav button:hover{transform:translateY(-2px);color:var(--em);}
+.nav button:disabled{opacity:.3;cursor:not-allowed;transform:none;}
+/* ── dots ── */
+.dots{position:fixed;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:11px;z-index:30;}
+.dots button{width:9px;height:9px;padding:0;border:1px solid rgba(0,185,133,.5);background:transparent;border-radius:50%;cursor:pointer;}
+.dots button.active{width:13px;height:13px;background:var(--em);border-color:var(--em);}
+/* ── sweep band ── */
+.band{position:fixed;inset:0;z-index:20;pointer-events:none;transform:translateX(-105%);background:linear-gradient(90deg,transparent,rgba(0,185,133,.12),rgba(105,215,255,.2),rgba(0,185,133,.07),transparent);}
+.band.run{animation:sweep 600ms var(--ease);}
+@keyframes sweep{0%{transform:translateX(-105%);}52%{transform:translateX(0);}100%{transform:translateX(105%);}}
+/* ── responsive ── */
+@media(max-width:1120px){.grid4,.steps{grid-template-columns:repeat(2,1fr);}.slide{overflow-y:auto;align-content:start;}}
+@media(max-width:760px){.topbar{top:10px;left:10px;right:10px;}.slide{padding:76px 16px 90px;}.grid2,.grid3,.grid4,.steps{grid-template-columns:1fr;}.mrow{grid-template-columns:1fr;}.mrow.head{display:none;}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap bar">
-    <span>SpendWise &nbsp;·&nbsp; IPBL 2025–26</span>
-    <span>Finance · CSE · DBIT</span>
-  </div>
-</header>
-
-<div class="hero">
-  <div class="wrap">
-    <span class="tag">Interdisciplinary Project Based Learning · B25PRJ28</span>
-    <h1>SpendWise</h1>
-    <p class="sub">Smart Personal Finance Management Platform</p>
-    <a class="dl" href="outputs/SpendWise_IPBL_Template_Presentation.pptx" download>
-      ⬇ Download Presentation
-      <small>Template-matched PPTX · 17 slides</small>
-    </a>
-    <p class="alt">Also available: <a href="outputs/SpendWise_Glassmorphism_IPBL_Presentation.pptx" download>Glassmorphism finance deck (PPTX)</a></p>
-  </div>
+<div class="topbar">
+  <div class="brand">SpendWise &nbsp;·&nbsp; IPBL 2025–26 &nbsp;·&nbsp; Finance Edition</div>
+  <div class="count">Folio &nbsp;<span id="cur">I</span>&nbsp;/&nbsp;<span id="tot">XVII</span></div>
 </div>
+<!-- animated finance background -->
+<svg style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.055;" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+<g fill="none">
+  <rect x="40" y="700" width="18" height="80" fill="#00b985" rx="2"><animate attributeName="height" values="80;110;80" dur="4s" repeatCount="indefinite"/><animate attributeName="y" values="700;670;700" dur="4s" repeatCount="indefinite"/></rect>
+  <rect x="70" y="720" width="18" height="60" fill="#00b985" rx="2"><animate attributeName="height" values="60;90;60" dur="3.5s" repeatCount="indefinite"/><animate attributeName="y" values="720;690;720" dur="3.5s" repeatCount="indefinite"/></rect>
+  <rect x="100" y="690" width="18" height="90" fill="#00b985" rx="2"><animate attributeName="height" values="90;120;90" dur="5s" repeatCount="indefinite"/><animate attributeName="y" values="690;660;690" dur="5s" repeatCount="indefinite"/></rect>
+  <rect x="130" y="710" width="18" height="70" fill="#00b985" rx="2"><animate attributeName="height" values="70;100;70" dur="4.2s" repeatCount="indefinite"/><animate attributeName="y" values="710;680;710" dur="4.2s" repeatCount="indefinite"/></rect>
+  <rect x="160" y="680" width="18" height="100" fill="#00b985" rx="2"><animate attributeName="height" values="100;130;100" dur="3.8s" repeatCount="indefinite"/><animate attributeName="y" values="680;650;680" dur="3.8s" repeatCount="indefinite"/></rect>
+  <rect x="1260" y="100" width="16" height="60" fill="#69d7ff" rx="2"><animate attributeName="height" values="60;90;60" dur="4.5s" repeatCount="indefinite"/><animate attributeName="y" values="100;70;100" dur="4.5s" repeatCount="indefinite"/></rect>
+  <rect x="1288" y="80" width="16" height="80" fill="#69d7ff" rx="2"><animate attributeName="height" values="80;110;80" dur="3.9s" repeatCount="indefinite"/><animate attributeName="y" values="80;50;80" dur="3.9s" repeatCount="indefinite"/></rect>
+  <rect x="1316" y="110" width="16" height="50" fill="#69d7ff" rx="2"><animate attributeName="height" values="50;80;50" dur="4.8s" repeatCount="indefinite"/><animate attributeName="y" values="110;80;110" dur="4.8s" repeatCount="indefinite"/></rect>
+  <polyline points="40,400 120,360 200,380 280,320 360,300 440,330 520,280" stroke="#00b985" stroke-width="2" opacity=".5"><animate attributeName="points" values="40,400 120,360 200,380 280,320 360,300 440,330 520,280;40,390 120,350 200,370 280,310 360,290 440,320 520,270;40,400 120,360 200,380 280,320 360,300 440,330 520,280" dur="6s" repeatCount="indefinite"/></polyline>
+  <polyline points="920,620 1000,580 1080,600 1160,540 1240,510 1320,540 1400,490" stroke="#69d7ff" stroke-width="2" opacity=".4"><animate attributeName="points" values="920,620 1000,580 1080,600 1160,540 1240,510 1320,540 1400,490;920,610 1000,570 1080,590 1160,530 1240,500 1320,530 1400,480;920,620 1000,580 1080,600 1160,540 1240,510 1320,540 1400,490" dur="7s" repeatCount="indefinite"/></polyline>
+  <circle cx="700" cy="180" r="40" stroke="#00b985" stroke-width="1" opacity=".4"><animate attributeName="r" values="40;50;40" dur="5s" repeatCount="indefinite"/></circle>
+  <circle cx="700" cy="180" r="24" stroke="#00b985" stroke-width="1" opacity=".25"><animate attributeName="r" values="24;32;24" dur="5s" repeatCount="indefinite"/></circle>
+  <circle cx="200" cy="200" r="30" stroke="#69d7ff" stroke-width="1" opacity=".3"><animate attributeName="r" values="30;40;30" dur="4s" repeatCount="indefinite"/></circle>
+  <circle cx="1240" cy="700" r="34" stroke="#f5c75b" stroke-width="1" opacity=".28"><animate attributeName="r" values="34;44;34" dur="6s" repeatCount="indefinite"/></circle>
+  <line x1="0" y1="450" x2="1440" y2="450" stroke="#00b985" stroke-width=".5" opacity=".25" stroke-dasharray="6,14"/>
+  <line x1="720" y1="0" x2="720" y2="900" stroke="#00b985" stroke-width=".5" opacity=".18" stroke-dasharray="6,14"/>
+</g>
+</svg>
+<main class="stage" id="stage">
+<!-- SLIDES INJECTED BY SCRIPT -->
+</main>
+<div class="band" id="band"></div>
+<div class="dots" id="dots"></div>
+<nav class="nav">
+  <button id="prev" aria-label="Previous">&#8249;</button>
+  <button id="next" aria-label="Next">&#8250;</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII'];
+const H=String.raw;
+const slides=[
 
-<div class="wrap">
-  <section>
-    <h2>Presentation Contents</h2>
-    <div class="grid">
-      <div class="cell"><span>01</span>Title</div>
-      <div class="cell"><span>02</span>Contents</div>
-      <div class="cell"><span>03</span>Introduction</div>
-      <div class="cell"><span>04</span>Problem Statement</div>
-      <div class="cell"><span>05</span>Objectives</div>
-      <div class="cell"><span>06</span>Literature Survey</div>
-      <div class="cell"><span>07</span>Proposed Solution</div>
-      <div class="cell"><span>08</span>System Architecture</div>
-      <div class="cell"><span>09</span>Methodology</div>
-      <div class="cell"><span>10</span>Implementation</div>
-      <div class="cell"><span>11</span>Testing &amp; Validation</div>
-      <div class="cell"><span>12</span>Results &amp; Analysis</div>
-      <div class="cell"><span>13</span>Social Impact &amp; Sustainability</div>
-      <div class="cell"><span>14</span>Innovation &amp; Interdisciplinary</div>
-      <div class="cell"><span>15</span>Future Scope</div>
-      <div class="cell"><span>16</span>Conclusion</div>
-      <div class="cell"><span>17</span>Thank You / Q&amp;A</div>
+
+// 1. TITLE
+H`<section class="slide active" style="background:#fff;color:#0f1f35;padding:clamp(0px,2vh,8px) clamp(40px,5vw,72px) clamp(0px,2vh,8px);display:flex;flex-direction:column;overflow:hidden;">
+  <div style="display:flex;flex-direction:column;flex:1;min-height:0;">
+    <div style="flex-shrink:0;border-bottom:2px solid #1a3a5c;overflow:hidden;">
+      <img src="assets/slide1_logo.png" alt="DBIT" style="width:100%;display:block;max-height:22vh;object-fit:contain;background:#fff;" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div style="display:none;padding:10px;text-align:center;font-size:11px;font-weight:700;color:#1a3a5c;">Wayanamac Education Trust® &nbsp;|&nbsp; DON BOSCO INSTITUTE OF TECHNOLOGY, Bengaluru<br><b>Department of Computer Science &amp; Engineering</b></div>
     </div>
-  </section>
-
-  <section>
-    <h2>Project Team &amp; Guide</h2>
-    <div class="panel">
-      <div class="people">
-        <div class="person"><b>Lekhan H R</b> <span>1DB25CS098</span></div>
-        <div class="person"><b>Kushaal Gopinath</b> <span>1DB25CS089</span></div>
-        <div class="person"><b>Manish B</b> <span>1DB25CS106</span></div>
-        <div class="person"><b>Mallikarjun</b> <span>1DB25CS102</span></div>
-        <div class="person"><b>Naveen Kumar</b> <span>1DB25CS114</span></div>
-        <div class="person"><b>Kushal V N</b> <span>1DB25CS090</span></div>
+    <div style="flex-shrink:0;padding:clamp(10px,1.8vh,20px) 0;text-align:center;border-bottom:1px solid #e0e6ed;">
+      <div style="font-size:clamp(10px,1.1vw,13px);font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#1a3a5c;margin-bottom:8px;">Interdisciplinary Project Based Learning &nbsp;·&nbsp; B25PRJ28</div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(30px,4.2vw,58px);font-weight:700;color:#1a3a5c;margin:0;line-height:1.05;">SpendWise</h1>
+      <p style="font-size:clamp(12px,1.3vw,17px);color:#5a6b7e;margin:5px 0 0;font-style:italic;font-family:'Playfair Display',serif;">Smart Personal Finance Management Platform</p>
+    </div>
+    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;">
+      <div style="padding:clamp(10px,1.6vh,18px) clamp(14px,2.2vw,32px);border-right:1px solid #e0e6ed;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:9px;">Project Team Members</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;">
+          <div><div style="font-size:clamp(11px,1.1vw,14px);font-weight:700;color:#1a3a5c;">Lekhan H R</div><div style="font-size:10px;color:#8aa4be;">1DB25CS098</div></div>
+          <div><div style="font-size:clamp(11px,1.1vw,14px);font-weight:700;color:#1a3a5c;">Kushaal Gopinath</div><div style="font-size:10px;color:#8aa4be;">1DB25CS089</div></div>
+          <div><div style="font-size:clamp(11px,1.1vw,14px);font-weight:700;color:#1a3a5c;">Manish B</div><div style="font-size:10px;color:#8aa4be;">1DB25CS106</div></div>
+          <div><div style="font-size:clamp(11px,1.1vw,14px);font-weight:700;color:#1a3a5c;">Mallikarjun</div><div style="font-size:10px;color:#8aa4be;">1DB25CS102</div></div>
+          <div><div style="font-size:clamp(11px,1.1vw,14px);font-weight:700;color:#1a3a5c;">Naveen Kumar</div><div style="font-size:10px;color:#8aa4be;">1DB25CS114</div></div>
+          <div><div style="font-size:clamp(11px,1.1vw,14px);font-weight:700;color:#1a3a5c;">Kushal V N</div><div style="font-size:10px;color:#8aa4be;">1DB25CS090</div></div>
+        </div>
       </div>
-      <div class="meta">
-        <b>Guide:</b> Prof. Komala D, Associate Professor &nbsp;·&nbsp;
-        Department of Computer Science &amp; Engineering<br>
-        Don Bosco Institute of Technology, Bengaluru – 560074 &nbsp;·&nbsp; Academic Year 2025–2026
-      </div>
-      <div class="links">
-        <a href="https://spendwisev2.vercel.app"><small>Live Application</small>spendwisev2.vercel.app</a>
-        <a href="https://github.com/lekhanpro/spendwisev2"><small>Source · MIT Licence</small>github.com/lekhanpro/spendwisev2</a>
+      <div style="padding:clamp(10px,1.6vh,18px) clamp(14px,2.2vw,32px);display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:9px;">Guided By</div>
+        <div style="font-size:clamp(13px,1.4vw,18px);font-weight:700;color:#1a3a5c;">Prof. Komala D</div>
+        <div style="font-size:clamp(11px,1.05vw,13px);color:#5a6b7e;margin-top:5px;line-height:1.7;">Associate Professor<br>Dept. of Computer Science &amp; Engineering<br>Don Bosco Institute of Technology<br>Kumbalagodu, Bengaluru – 560074</div>
       </div>
     </div>
-  </section>
-</div>
-
-<footer>
-  <div class="wrap">
-    <b>SpendWise</b> — AI-powered, free and open-source personal finance management.<br>
-    IPBL · B25PRJ28 · Don Bosco Institute of Technology · 2025–2026
   </div>
-</footer>
+</section>`,
+
+// 2. CONTENTS
+H`<section class="slide">
+  <span class="kicker fade d1">Slide 02</span>
+  <h2 class="fade d2">Contents</h2>
+  <div class="grid3 fade d3" style="margin-top:6px;">
+    ${[['03','Introduction'],['04','Problem Statement'],['05','Objectives'],['06','Literature Survey'],['07','Proposed Solution'],['08','System Architecture'],['09','Methodology'],['10','Implementation'],['11','Testing &amp; Validation'],['12','Results &amp; Analysis'],['13','Social Impact &amp; Sustainability'],['14','Innovation &amp; Interdisciplinary'],['15','Future Scope'],['16','Conclusion'],['17','Thank You / Q&amp;A']].map(([n,t])=>`<div class="card" style="display:flex;align-items:center;gap:14px;padding:13px 15px;"><div style="font-size:20px;font-weight:900;color:var(--em);letter-spacing:-.04em;flex-shrink:0;">${n}</div><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.85);">${t}</div></div>`).join('')}
+  </div>
+</section>`,
+
+// 3. INTRODUCTION
+H`<section class="slide">
+  <span class="kicker fade d1">Slide 03</span>
+  <h2 class="fade d2">Introduction</h2>
+  <p class="lead fade d3">SpendWise is a smart personal finance management platform — helping users track income and expenses, view spending patterns, set budgets, reach savings goals, and receive AI-powered financial guidance, all from one interface.</p>
+  <div class="grid4 fade d4">
+    <div class="card stat"><div class="num">Track</div><b>Money</b><p>Record income and expenses instantly.</p></div>
+    <div class="card stat"><div class="num">Analyse</div><b>Spending</b><p>Understand patterns with visual charts.</p></div>
+    <div class="card stat"><div class="num">Plan</div><b>Budgets</b><p>Set and monitor category-wise limits.</p></div>
+    <div class="card stat"><div class="num">Save</div><b>Goals</b><p>Track progress toward savings targets.</p></div>
+  </div>
+</section>`,
+
+// 4. PROBLEM STATEMENT
+H`<section class="slide">
+  <span class="kicker fade d1">Slide 04</span>
+  <h2 class="fade d2">Problem Statement</h2>
+  <div class="pbox fade d3">Young adults lack one accessible, intelligent, free platform to track income, expenses, budgets, and savings goals together. Notebooks, spreadsheets, and memory-based tracking are time-consuming, error-prone, and provide no personalised guidance.</div>
+  <div class="grid4 fade d4">
+    <div class="card"><b style="display:block;margin-bottom:6px;color:#fff;">No Tracking</b><p>Expenses rarely recorded; spending patterns stay invisible.</p></div>
+    <div class="card"><b style="display:block;margin-bottom:6px;color:#fff;">Manual Budgeting</b><p>Spreadsheet setup and constant updating is inconvenient.</p></div>
+    <div class="card"><b style="display:block;margin-bottom:6px;color:#fff;">No Personalisation</b><p>Generic apps give no tailored financial insights.</p></div>
+    <div class="card"><b style="display:block;margin-bottom:6px;color:#fff;">Paid Barriers</b><p>YNAB $14.99/mo — inaccessible for students.</p></div>
+  </div>
+</section>`,
+
+// 5. OBJECTIVES
+H`<section class="slide">
+  <span class="kicker fade d1">Slide 05</span>
+  <h2 class="fade d2">Objectives</h2>
+  <div class="grid3 fade d3" style="gap:22px;margin-top:8px;">
+    <div class="card" style="padding:28px 22px;border-left:4px solid var(--em);"><div class="stepnum" style="margin-bottom:14px;">01</div><p style="font-size:15px;line-height:1.75;color:rgba(255,255,255,.85);">Build a simple web and mobile app to track income, expenses, budgets, and savings goals.</p></div>
+    <div class="card" style="padding:28px 22px;border-left:4px solid var(--cyan);"><div class="stepnum" style="margin-bottom:14px;background:rgba(105,215,255,.2);color:var(--cyan);">02</div><p style="font-size:15px;line-height:1.75;color:rgba(255,255,255,.85);">Provide AI-based financial health scores, insights, and weekly spending summaries.</p></div>
+    <div class="card" style="padding:28px 22px;border-left:4px solid var(--gold);"><div class="stepnum" style="margin-bottom:14px;background:rgba(245,199,91,.2);color:var(--gold);">03</div><p style="font-size:15px;line-height:1.75;color:rgba(255,255,255,.85);">Improve student financial literacy with beginner lessons on saving and investing.</p></div>
+  </div>
+  <div class="grid2 fade d4" style="margin-top:4px;">
+    <ul class="info"><li>View total income, expenses, and balance</li><li>Add and manage transactions easily</li><li>Identify high-spending categories</li><li>Create monthly or category-wise budgets</li></ul>
+    <ul class="info"><li>Track savings goals and progress</li><li>View reports and visual charts</li><li>Receive reminders and budget alerts</li><li>Ask finance questions via the AI assistant</li></ul>
+  </div>
+</section>`,
+
+// 6. LITERATURE SURVEY
+H`<section class="slide" style="align-content:start;padding-top:72px;">
+  <span class="kicker fade d1">Slide 06</span>
+  <h2 class="fade d2">Literature Survey</h2>
+  <table class="tbl fade d3">
+    <thead><tr><th style="width:22%;">Work / Source</th><th style="width:24%;">Focus</th><th style="width:26%;">Finding</th><th>Limitation</th></tr></thead>
+    <tbody>
+      <tr><td>Garg &amp; Singh, 2020 [5]</td><td>Mobile PFM apps — systematic review</td><td>Help users record transactions &amp; view summaries</td><td>Feature-heavy; not beginner-friendly</td></tr>
+      <tr><td>Kumar et al., 2025 [17] — Pennywise</td><td>AI-driven expense advisory</td><td>92.3% accuracy via transformers</td><td>No budgeting, goals, or real-time sync</td></tr>
+      <tr><td>Sharma et al., 2025 [18]</td><td>Automated PFM via predictive analytics</td><td>Validates ML for cash-flow forecasting</td><td>Requires mandatory bank account linking</td></tr>
+      <tr><td>Thaler &amp; Benartzi, 2004 [6]</td><td>"Save More Tomorrow" nudges</td><td>Auto-enrolment raises savings up to 90%</td><td>Conceptual only; not a consumer tool</td></tr>
+      <tr><td>Madaminov et al., 2023 [13]</td><td>Firebase in mobile applications</td><td>Sub-100ms write latency; offline-first</td><td>Vendor lock-in; limited complex queries</td></tr>
+      <tr><td>Ahmad et al., 2024 [16]</td><td>Cross-platform mobile frameworks</td><td>React Native 85–90% native perf; 60% dev-time saving</td><td>Bridge overhead in animation-heavy UIs</td></tr>
+    </tbody>
+  </table>
+  <p class="lead fade d4" style="margin-top:10px;font-size:13px;color:var(--muted);">Gap: existing tools are too manual, too complex, or single-purpose. SpendWise unifies tracking, budgeting, reports, AI, and financial education in one free platform.</p>
+</section>`,
+
+
+
+// 7. PROPOSED SOLUTION
+H`<section class="slide">
+  <span class="kicker fade d1">Slide 07</span>
+  <h2 class="fade d2">Proposed Solution — <span style="color:var(--em);font-style:italic;">SpendWise.</span></h2>
+  <div class="grid2 fade d3" style="gap:32px;align-items:start;margin-top:4px;">
+    <div>
+      <p class="lead" style="font-size:15px;">An integrated, <strong>free</strong>, open-source personal finance platform unifying tracking, budgeting, goals, AI insights, and investment education — with no bank-account linking required.</p>
+      <div style="display:grid;gap:9px;margin-top:16px;">
+        ${[['🔒','Secure &amp; Personal','Firebase Auth · OAuth 2.0 · TLS 1.3 · Per-user data isolation'],['🤖','AI-Powered','LLaMA 3.3 70B via Groq API · Health Score 0–100 · Personalised recommendations'],['📱','Cross-Platform','Android APK + Web PWA from one React Native TypeScript codebase'],['📖','Teaches Finance','Built-in investment education: SIP, ELSS, PPF, NPS, equity for beginners']].map(([ic,ti,de])=>`<div style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);"><div style="font-size:18px;flex-shrink:0;margin-top:1px;">${ic}</div><div><div style="font-weight:700;font-size:13px;margin-bottom:2px;">${ti}</div><div style="font-size:12px;color:var(--muted);">${de}</div></div></div>`).join('')}
+      </div>
+    </div>
+    <div style="display:grid;gap:12px;">
+      <div class="card" style="padding:20px 22px;border-left:4px solid var(--em);">
+        <div style="font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--em);margin-bottom:10px;">Key Differentiators</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+          ${[['100% Free','No subscription'],['No Bank Link','Full privacy'],['Offline-First','Works offline'],['Open Source','MIT licence'],['AI Health Score','0–100 metric'],['Education Built-in','Finance learning']].map(([k,v])=>`<div style="padding:9px 11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);"><div style="font-weight:700;font-size:12px;color:var(--em);">${k}</div><div style="font-size:11px;color:var(--muted);margin-top:1px;">${v}</div></div>`).join('')}
+        </div>
+      </div>
+      <div class="card" style="padding:14px 18px;">
+        <div style="font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Available At</div>
+        <div style="font-size:13px;font-weight:700;color:var(--em);">spendwisev2.vercel.app</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">github.com/lekhanpro/spendwisev2</div>
+      </div>
+    </div>
+  </div>
+</section>`,
+
+// 8. SYSTEM ARCHITECTURE
+H`<section class="slide" style="align-content:start;padding-top:72px;">
+  <span class="kicker fade d1">Slide 08</span>
+  <h2 class="fade d2" style="margin-bottom:10px;">System Architecture</h2>
+  <div class="fade d3" style="width:100%;">
+    <svg viewBox="0 0 960 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" font-family="Inter,system-ui,sans-serif">
+      <defs>
+        <marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="rgba(255,255,255,.4)"/></marker>
+        <marker id="ag" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#00b985"/></marker>
+        <marker id="ac" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#69d7ff"/></marker>
+      </defs>
+      <!-- USER -->
+      <rect x="380" y="2" width="200" height="34" rx="4" fill="#00b985"/>
+      <text x="480" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="#071922">USER</text>
+      <text x="480" y="29" text-anchor="middle" font-size="8" fill="#071922" opacity=".8">Android · iOS · Web Browser</text>
+      <line x1="480" y1="36" x2="480" y2="50" stroke="#00b985" stroke-width="1.5" marker-end="url(#ag)"/>
+      <!-- RN -->
+      <rect x="200" y="52" width="560" height="36" rx="4" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+      <text x="480" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">React Native 0.76 + Expo SDK 52</text>
+      <text x="480" y="81" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.6)">TypeScript · Expo Router · Context API · AsyncStorage · react-native-chart-kit</text>
+      <!-- fan -->
+      <line x1="480" y1="88" x2="480" y2="104" stroke="rgba(255,255,255,.3)" stroke-width="1" marker-end="url(#a)"/>
+      <polyline points="480,104 65,104 65,118" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1" marker-end="url(#a)"/>
+      <polyline points="480,104 213,104 213,118" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1" marker-end="url(#a)"/>
+      <polyline points="480,104 360,104 360,118" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1" marker-end="url(#a)"/>
+      <polyline points="480,104 600,104 600,118" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1" marker-end="url(#a)"/>
+      <polyline points="480,104 748,104 748,118" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1" marker-end="url(#a)"/>
+      <polyline points="480,104 896,104 896,118" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1" marker-end="url(#a)"/>
+      <!-- 6 modules -->
+      ${[['8','Dashboard','Balance · Charts','Recent Txns',65],['156','Transactions','Add · Edit · Delete','Categories · Notes',213],['304','Budget','Category Limits','Progress · Alerts',360],['544','Goals','Target · Deadline','Progress · Priority',600],['692','Reports','Pie · Bar Charts','Weekly/Monthly',748],['840','Settings','Currency · Theme','Notifications',896]].map(([x,t,s1,s2,cx])=>`<rect x="${x}" y="118" width="114" height="44" rx="3" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.15)" stroke-width="1"/><text x="${cx}" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${t}</text><text x="${cx}" y="148" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.55)">${s1}</text><text x="${cx}" y="158" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.55)">${s2}</text>`).join('')}
+      <!-- bus to firebase -->
+      <polyline points="65,162 65,188 480,188" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+      <polyline points="213,162 213,188 480,188" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+      <polyline points="360,162 360,188 480,188" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+      <polyline points="600,162 600,188 480,188" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+      <polyline points="748,162 748,188 480,188" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+      <polyline points="896,162 896,188 480,188" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+      <line x1="480" y1="188" x2="480" y2="200" stroke="rgba(255,255,255,.3)" stroke-width="1.5" marker-end="url(#a)"/>
+      <!-- Firebase -->
+      <rect x="8" y="202" width="620" height="76" rx="4" fill="rgba(0,185,133,.12)" stroke="rgba(0,185,133,.4)" stroke-width="1.5"/>
+      <text x="20" y="215" font-size="8" font-weight="800" letter-spacing="2" fill="#00b985">FIREBASE BACKEND</text>
+      <rect x="16" y="220" width="128" height="50" rx="3" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+      <text x="80" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Firebase Auth</text>
+      <text x="80" y="250" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.55)">OAuth 2.0 · Google Sign-In</text>
+      <text x="80" y="261" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.55)">Email/Password · TLS 1.3</text>
+      <line x1="144" y1="245" x2="162" y2="245" stroke="#00b985" stroke-width="1" marker-end="url(#ag)"/>
+      <rect x="164" y="220" width="146" height="50" rx="3" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+      <text x="237" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Realtime Database</text>
+      <text x="237" y="250" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.55)">NoSQL · Per-user isolation</text>
+      <text x="237" y="261" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.55)">Sync &lt;200ms · Offline-first</text>
+      <line x1="310" y1="245" x2="328" y2="245" stroke="#00b985" stroke-width="1" marker-end="url(#ag)"/>
+      <rect x="330" y="220" width="128" height="50" rx="3" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+      <text x="394" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Security Rules</text>
+      <text x="394" y="250" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.55)">auth.uid == userId</text>
+      <text x="394" y="261" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.55)">GDPR-aligned</text>
+      <rect x="12" y="274" width="608" height="12" rx="2" fill="rgba(255,255,255,.06)"/>
+      <text x="316" y="283" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.5)" font-weight="600">/users/{uid}/transactions · /budgets · /goals · /settings</text>
+      <!-- Notifications -->
+      <rect x="640" y="202" width="138" height="76" rx="4" fill="rgba(105,215,255,.1)" stroke="rgba(105,215,255,.4)" stroke-width="1.5"/>
+      <text x="709" y="215" text-anchor="middle" font-size="8" font-weight="800" letter-spacing="1.5" fill="#69d7ff">NOTIFICATIONS</text>
+      <text x="709" y="229" text-anchor="middle" font-size="8" font-weight="600" fill="#69d7ff">Expo Notifications</text>
+      <text x="709" y="242" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.55)">Budget Alert 80% / 100%</text>
+      <text x="709" y="254" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.55)">Daily Reminder 8 PM</text>
+      <text x="709" y="266" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.55)">Weekly AI Summary</text>
+      <line x1="628" y1="238" x2="638" y2="238" stroke="#69d7ff" stroke-width="1" marker-end="url(#ac)"/>
+      <!-- Deploy -->
+      <rect x="792" y="202" width="158" height="76" rx="4" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+      <text x="871" y="215" text-anchor="middle" font-size="8" font-weight="800" letter-spacing="1" fill="rgba(255,255,255,.45)">DEPLOY / CI-CD</text>
+      <text x="871" y="230" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">EAS Build · Android APK</text>
+      <text x="871" y="245" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Vercel · GitHub Actions</text>
+      <text x="871" y="258" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.5)">Web PWA · CI/CD Pipeline</text>
+      <!-- connector to AI -->
+      <line x1="237" y1="290" x2="237" y2="306" stroke="rgba(255,255,255,.25)" stroke-width="1.2" marker-end="url(#a)"/>
+      <polyline points="237,306 480,306 480,315" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" marker-end="url(#a)"/>
+      <!-- AI LAYER -->
+      <rect x="8" y="317" width="942" height="55" rx="4" fill="rgba(0,185,133,.18)" stroke="rgba(0,185,133,.5)" stroke-width="1.5"/>
+      <text x="24" y="329" font-size="8" font-weight="800" letter-spacing="2.5" fill="#9ef7d0">AI &amp; INTELLIGENCE LAYER</text>
+      ${[['16','Groq API','REST · JSON',70],['140','LLaMA 3.3 70B','Meta · 70B · Groq',206],['296','Health Score','0–100 · Goals',362],['452','Recommendations','Personalised',524],['616','Weekly Summary','Monday 9AM',678],['762','Investment Edu.','SIP·ELSS·PPF·NPS',840]].map(([x,t,s,cx],i,arr)=>`<rect x="${x}" y="333" width="${i===arr.length-1?'170':'130'}" height="32" rx="3" fill="rgba(0,0,0,.25)" stroke="rgba(0,185,133,.5)" stroke-width="1"/><text x="${cx}" y="347" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${t}</text><text x="${cx}" y="359" text-anchor="middle" font-size="7" fill="rgba(158,247,208,.7)">${s}</text>`).join('')}
+      ${['126','282','438','608','748'].map(x=>`<line x1="${x}" y1="349" x2="${+x+8}" y2="349" stroke="rgba(158,247,208,.6)" stroke-width="1" marker-end="url(#ag)"/>`).join('')}
+    </svg>
+  </div>
+</section>`,
+
+// 9. METHODOLOGY
+H`<section class="slide">
+  <span class="kicker fade d1">Slide 09</span>
+  <h2 class="fade d2">Methodology</h2>
+  <div class="steps fade d3">
+    <div class="card step"><div class="stepnum">01</div><h4 style="color:#fff;">Requirements</h4><p>Identified the need for an integrated finance tracking app for students.</p></div>
+    <div class="card step"><div class="stepnum">02</div><h4 style="color:#fff;">UI / UX Design</h4><p>Designed login, dashboard, transactions, reports, budgets, and goals screens.</p></div>
+    <div class="card step"><div class="stepnum">03</div><h4 style="color:#fff;">Frontend Build</h4><p>Developed modules in React Native with Expo Router file-based navigation.</p></div>
+    <div class="card step"><div class="stepnum">04</div><h4 style="color:#fff;">Backend Integration</h4><p>Connected Firebase Auth and Realtime Database for cloud sync.</p></div>
+    <div class="card step"><div class="stepnum">05</div><h4 style="color:#fff;">AI Integration</h4><p>Wired Groq API / LLaMA 3.3 70B for health scoring and advice.</p></div>
+    <div class="card step"><div class="stepnum">06</div><h4 style="color:#fff;">Test &amp; Deploy</h4><p>EAS Build for Android APK; Vercel for web; GitHub Actions for CI/CD.</p></div>
+  </div>
+  <p class="lead fade d4" style="font-size:13px;color:var(--muted);">Flow: Sign Up → Dashboard → Add Transaction → Set Budgets → Create Goals → Reports → AI Insights → Budget Alerts → Improve Habits → Learn &amp; Invest</p>
+</section>`,
+
+// 10. IMPLEMENTATION
+H`<section class="slide">
+  <span class="kicker fade d1">Slide 10</span>
+  <h2 class="fade d2">Implementation</h2>
+  <div class="grid3 fade d3">
+    <div class="card step"><div class="stepnum">01</div><h4 style="color:#fff;">Authentication</h4><p>Firebase Auth with Google Sign-In, OAuth 2.0, TLS 1.3 encryption.</p></div>
+    <div class="card step"><div class="stepnum">02</div><h4 style="color:#fff;">Database Design</h4><p>Hierarchical NoSQL: /users/{id}/transactions, budgets, goals, settings.</p></div>
+    <div class="card step"><div class="stepnum">03</div><h4 style="color:#fff;">AI Integration</h4><p>REST calls to Groq API with structured JSON prompts; health score 0–100.</p></div>
+    <div class="card step"><div class="stepnum">04</div><h4 style="color:#fff;">Notifications</h4><p>Expo Notifications for budget alerts (80%/100%) and 8 PM daily reminders.</p></div>
+    <div class="card step"><div class="stepnum">05</div><h4 style="color:#fff;">Navigation</h4><p>File-based Expo Router with 7 tabs and auth stack separation.</p></div>
+    <div class="card step"><div class="stepnum">06</div><h4 style="color:#fff;">Deployment</h4><p>EAS Build → Android APK; Vercel → Web; GitHub Actions → CI/CD pipeline.</p></div>
+  </div>
+  <div class="fade d4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:2px;">
+    ${[['dashboard','Dashboard'],['transactions','Transactions'],['budget','Budget'],['reports','Reports']].map(([n,l])=>`<div style="border:1px solid rgba(255,255,255,.14);border-radius:6px;overflow:hidden;"><div style="background:rgba(0,0,0,.4);height:80px;position:relative;"><img src="assets/screenshots/${n}.png" alt="${l}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" onerror="this.style.display='none'"></div><div style="padding:6px 10px;font-size:11px;font-weight:700;color:rgba(255,255,255,.75);">${l}</div></div>`).join('')}
+  </div>
+</section>`,
+
+// 11. TESTING & VALIDATION
+H`<section class="slide">
+  <span class="kicker fade d1">Slide 11</span>
+  <h2 class="fade d2">Testing &amp; Validation</h2>
+  <p class="lead fade d3">Pilot testing with 5 early adopters over 4 weeks produced measurable technical and behavioural results.</p>
+  <div class="grid4 fade d4">
+    <div class="card stat"><div class="num">187<small style="font-size:18px;">ms</small></div><b>Sync Latency</b><p>Average cross-device sync — target was &lt;200ms.</p></div>
+    <div class="card stat"><div class="num">100%</div><b>Offline Sync</b><p>47/47 offline transactions synced with zero data loss.</p></div>
+    <div class="card stat"><div class="num">8.3<small style="font-size:18px;">s</small></div><b>Entry Speed</b><p>Avg. expense log time vs. 90s+ on spreadsheets.</p></div>
+    <div class="card stat"><div class="num" style="color:var(--gold);">4.2<small style="font-size:18px;">/5</small></div><b>AI Rating</b><p>User satisfaction score for AI-generated advice.</p></div>
+  </div>
+  <div class="grid3 fade d4" style="margin-top:4px;">
+    <div class="card" style="border-left:3px solid var(--em);"><b style="color:#fff;">Validated against all 3 objectives</b><p style="margin-top:4px;">Cross-platform app, AI health score, and budget alerts all working as specified.</p></div>
+    <div class="card" style="border-left:3px solid var(--cyan);"><b style="color:#fff;">Zero data loss</b><p style="margin-top:4px;">Offline-first queue synced flawlessly across all test scenarios.</p></div>
+    <div class="card" style="border-left:3px solid var(--gold);"><b style="color:#fff;">10× faster entry</b><p style="margin-top:4px;">8.3s vs 90s+ — dramatically reduces friction to record expenses.</p></div>
+  </div>
+</section>`,
+
+
+
+// 12. RESULTS & ANALYSIS
+H`<section class="slide">
+  <span class="kicker fade d1">Slide 12</span>
+  <h2 class="fade d2">Results &amp; Analysis</h2>
+  <div class="grid2 fade d3" style="gap:32px;">
+    <div>
+      <p class="lead" style="font-size:15px;">What worked well: real-time sync &lt;200ms, reliable offline-first persistence, fast expense entry, and high-quality AI insights rated 4.2/5.</p>
+      <ul class="info" style="margin-top:16px;">
+        <li>Cross-platform Android + Web app deployed successfully</li>
+        <li>AI health score (0–100) integrated and validated</li>
+        <li>Budget alerts at 80% and 100% working correctly</li>
+        <li>Real-time sync &lt;200ms confirmed across devices</li>
+        <li>Open-source under MIT licence on GitHub</li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:12px;">
+      <div class="card" style="padding:18px 20px;border-left:3px solid var(--em);"><b style="color:#fff;">Challenges</b><p style="margin-top:6px;">Prompt tuning for consistent AI scoring and chart-rendering performance on low-end devices required iterative refinement.</p></div>
+      <div class="card" style="padding:18px 20px;border-left:3px solid var(--cyan);"><b style="color:#fff;">Improvements Made</b><p style="margin-top:6px;">Optimised Firebase queries, cached AI responses, and refined notification timing for battery efficiency.</p></div>
+      <div class="card" style="padding:18px 20px;border-left:3px solid var(--gold);"><b style="color:#fff;">Outcome</b><p style="margin-top:6px;">Stable cross-platform app delivering measurable behaviour change in student spending and saving habits.</p></div>
+    </div>
+  </div>
+</section>`,
+
+// 13. SOCIAL IMPACT & SUSTAINABILITY
+H`<section class="slide">
+  <span class="kicker fade d1">Slide 13</span>
+  <h2 class="fade d2">Social Impact &amp; Sustainability</h2>
+  <div class="grid3 fade d3" style="margin-top:8px;">
+    <div class="card type" style="--tone:var(--em);">
+      <div><div class="num">Who</div><h3 style="color:#fff;">Target Beneficiaries</h3><p>Students and young adults who lack access to paid finance tools — particularly in emerging economies.</p></div>
+      <div class="tagrow"><span class="tag">Students</span><span class="tag">Young Adults</span></div>
+    </div>
+    <div class="card type">
+      <div><div class="num" style="color:var(--cyan);">Cost</div><h3 style="color:#fff;">100% Free</h3><p>No subscription or paywalls, removing the YNAB $14.99/mo barrier. Open-source MIT licence enables community maintenance.</p></div>
+      <div class="tagrow"><span class="tag">MIT Licence</span><span class="tag">No Paywall</span></div>
+    </div>
+    <div class="card type">
+      <div><div class="num" style="color:var(--gold);">Env</div><h3 style="color:#fff;">Sustainable</h3><p>Cloud-native, serverless backend with minimal footprint. No bank linking preserves full user privacy.</p></div>
+      <div class="tagrow"><span class="tag">Privacy-First</span><span class="tag">Serverless</span></div>
+    </div>
+  </div>
+  <div class="grid2 fade d4" style="margin-top:6px;gap:18px;">
+    <div class="card" style="border-left:3px solid var(--em);padding:14px 18px;"><b style="color:#fff;">Financial Literacy Impact</b><p style="margin-top:4px;">Built-in education on SIP, ELSS, PPF, NPS builds long-term saving discipline — addressing the 67% global financial illiteracy gap.</p></div>
+    <div class="card" style="border-left:3px solid var(--cyan);padding:14px 18px;"><b style="color:#fff;">Behavioural Nudges</b><p style="margin-top:4px;">Budget alerts, AI recommendations, and goal tracking apply Thaler &amp; Benartzi nudge theory to improve real spending habits.</p></div>
+  </div>
+</section>`,
+
+// 14. INNOVATION & INTERDISCIPLINARY
+H`<section class="slide" style="align-content:start;padding-top:72px;">
+  <span class="kicker fade d1">Slide 14</span>
+  <h2 class="fade d2">Innovation &amp; Interdisciplinary Contribution</h2>
+  <div class="grid2 fade d3" style="gap:28px;align-items:start;margin-top:6px;">
+    <table class="tbl">
+      <thead><tr><th style="width:36%;">Discipline</th><th>Learning Outcome</th></tr></thead>
+      <tbody>
+        <tr><td><b style="color:#fff;">Computer Science</b></td><td>App development, Firebase integration, deployment automation, CI/CD</td></tr>
+        <tr><td><b style="color:#fff;">Finance</b></td><td>Budgeting, expense tracking, savings goals, investment awareness</td></tr>
+        <tr><td><b style="color:#fff;">Mathematics</b></td><td>Savings-rate formula, budget-adherence score, chart interpretation</td></tr>
+        <tr><td><b style="color:#fff;">Design</b></td><td>Mobile-first UI, dashboard visualisation, accessibility</td></tr>
+        <tr><td><b style="color:#fff;">Communication</b></td><td>AI explanations, report narratives, financial insight delivery</td></tr>
+        <tr><td><b style="color:#fff;">Behavioural Econ.</b></td><td>Nudges, friction reduction, commitment devices (Thaler &amp; Benartzi)</td></tr>
+        <tr><td><b style="color:#fff;">Cloud Computing</b></td><td>Real-time sync, offline-first architecture, scalable NoSQL design</td></tr>
+      </tbody>
+    </table>
+    <div style="display:grid;gap:10px;">
+      <div class="card" style="border-left:4px solid var(--em);padding:16px 18px;"><div style="font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--em);margin-bottom:8px;">Unique Innovation</div><p style="font-size:13px;color:rgba(255,255,255,.8);line-height:1.6;">First free tool to combine an AI health score (0–100) with expense tracking, visual reporting, and investment education in one cross-platform app — with no bank linking required.</p></div>
+      <div class="card" style="padding:16px 18px;">
+        <div style="font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Comparison vs Existing Tools</div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px;">
+          <div style="color:var(--muted);font-weight:700;">Feature</div><div style="color:var(--em);font-weight:700;">SpendWise</div><div style="color:var(--muted);">Mint</div><div style="color:var(--muted);">YNAB</div><div style="color:var(--muted);">Pennywise</div>
+          ${[['AI Insights','✓','✗','✗','✓'],['Free','✓','✓','Paid','✗'],['Offline','✓','✗','✓','✗'],['No Bank Link','✓','✗','✓','✗'],['Education','✓','✗','✗','✗']].map(([f,...vals])=>`<div style="color:rgba(255,255,255,.7);font-size:10px;padding:3px 0;border-top:1px solid rgba(255,255,255,.06);">${f}</div>${vals.map((v,i)=>`<div style="color:${i===0?'var(--em)':'rgba(255,255,255,.45)'};font-size:10px;padding:3px 0;border-top:1px solid rgba(255,255,255,.06);font-weight:${i===0?'700':'400'};">${v}</div>`).join('')}`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`,
+
+// 15. FUTURE SCOPE
+H`<section class="slide">
+  <span class="kicker fade d1">Slide 15</span>
+  <h2 class="fade d2">Future Scope</h2>
+  <div class="grid3 fade d3">
+    <div class="card"><div class="tag">Banking</div><h4 style="margin-top:9px;color:#fff;">Bank Integration</h4><p>Open Banking APIs (Plaid/Yodlee) for automatic transaction import.</p></div>
+    <div class="card"><div class="tag">ML</div><h4 style="margin-top:9px;color:#fff;">Expense Prediction</h4><p>Machine learning models to forecast cash flow and detect anomalies.</p></div>
+    <div class="card"><div class="tag">Social</div><h4 style="margin-top:9px;color:#fff;">Shared Budgets</h4><p>Family or group budget sharing with real-time co-sync.</p></div>
+    <div class="card"><div class="tag">Platform</div><h4 style="margin-top:9px;color:#fff;">iOS Support</h4><p>Extend EAS builds to iOS App Store distribution.</p></div>
+    <div class="card"><div class="tag">UX</div><h4 style="margin-top:9px;color:#fff;">Voice Entry</h4><p>Speech recognition for hands-free expense logging.</p></div>
+    <div class="card"><div class="tag">Engagement</div><h4 style="margin-top:9px;color:#fff;">Gamification</h4><p>Badges, streaks, and savings challenges for motivation.</p></div>
+  </div>
+</section>`,
+
+// 16. CONCLUSION
+H`<section class="slide">
+  <span class="kicker fade d1">Slide 16</span>
+  <h2 class="fade d2">Conclusion</h2>
+  <div class="grid2 fade d3" style="gap:36px;">
+    <div>
+      <p class="lead">SpendWise successfully combines technology and financial literacy — helping users track, understand, and improve their finances. All three objectives were achieved.</p>
+      <ul class="info" style="margin-top:20px;">
+        <li>Cross-platform Android + Web app deployed</li>
+        <li>AI health score (0–100) integrated and live</li>
+        <li>Budget alerts at 80% and 100% working</li>
+        <li>Real-time sync &lt;200ms confirmed</li>
+        <li>Open-source under MIT licence</li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:14px;">
+      <div class="card" style="border-left:4px solid var(--em);padding:26px 24px;">
+        <h3 style="font-family:'Playfair Display',serif;font-style:italic;color:var(--em);line-height:1.4;">"SpendWise validates that AI can make financial management accessible, intelligent, and free."</h3>
+      </div>
+      <div class="card" style="padding:16px 20px;">
+        <div style="font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Available At</div>
+        <div style="font-size:13px;font-weight:700;color:var(--em);">spendwisev2.vercel.app</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">github.com/lekhanpro/spendwisev2</div>
+      </div>
+    </div>
+  </div>
+</section>`,
+
+// 17. THANK YOU
+H`<section class="slide" style="background:radial-gradient(circle at 50% 50%,rgba(0,185,133,.18),transparent 60%),linear-gradient(135deg,#071922,#0a2a2f,#071922);text-align:center;justify-items:center;">
+  <span class="kicker fade d1" style="justify-self:center;">Slide 17</span>
+  <div class="fade d2">
+    <h1 style="font-size:clamp(52px,7vw,100px);font-weight:700;color:#fff;line-height:.95;letter-spacing:-.02em;">Thank <span style="color:var(--em);font-style:italic;">You.</span></h1>
+    <div style="display:flex;align-items:center;justify-content:center;gap:18px;margin:16px auto 0;width:min(320px,60vw);">
+      <div style="flex:1;height:1px;background:rgba(0,185,133,.35);"></div>
+      <div style="width:9px;height:9px;transform:rotate(45deg);background:var(--em);"></div>
+      <div style="flex:1;height:1px;background:rgba(0,185,133,.35);"></div>
+    </div>
+  </div>
+  <p class="fade d3" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(15px,1.5vw,21px);color:var(--muted);max-width:680px;margin:0 auto;line-height:1.55;">SpendWise demonstrates that AI-powered financial management can be made accessible, intelligent, and free — bridging the gap between technology and financial literacy for every student.</p>
+  <div class="fade d4" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(660px,80vw);margin:0 auto;">
+    <div style="border:1px solid rgba(0,185,133,.3);padding:14px 18px;text-align:center;"><div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:rgba(0,185,133,.6);margin-bottom:5px;">Live Application</div><div style="font-size:13px;font-weight:700;color:#fff;">spendwisev2.vercel.app</div></div>
+    <div style="border:1px solid rgba(0,185,133,.3);padding:14px 18px;text-align:center;"><div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:rgba(0,185,133,.6);margin-bottom:5px;">Source Code · MIT</div><div style="font-size:13px;font-weight:700;color:#fff;">github.com/lekhanpro/spendwisev2</div></div>
+  </div>
+  <div class="fade d4" style="border-top:1px solid rgba(255,255,255,.1);padding-top:16px;display:grid;grid-template-columns:1fr auto;gap:36px;width:min(760px,88vw);margin:0 auto;">
+    <div>
+      <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:rgba(0,185,133,.6);margin-bottom:8px;">Project Team</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 22px;">
+        ${[['Lekhan H R','1DB25CS098'],['Kushaal Gopinath','1DB25CS089'],['Manish B','1DB25CS106'],['Mallikarjun','1DB25CS102'],['Naveen Kumar','1DB25CS114'],['Kushal V N','1DB25CS090']].map(([n,u])=>`<div style="font-size:12px;color:rgba(255,255,255,.8);">${n} <span style="color:rgba(255,255,255,.4);font-size:10px;">${u}</span></div>`).join('')}
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:rgba(0,185,133,.6);margin-bottom:8px;">Under the Guidance of</div>
+      <div style="font-size:14px;font-weight:700;color:#fff;">Prof. Komala D</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px;">Dept. of Computer Science &amp; Engineering</div>
+      <div style="font-size:11px;color:var(--muted);">Don Bosco Institute of Technology</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:5px;">IPBL · B25PRJ28 · 2025–2026</div>
+    </div>
+  </div>
+</section>`
+
+]; // end slides
+
+// ── ENGINE ──────────────────────────────────────────────────────────────
+const stage=$('stage');
+stage.innerHTML=slides.join('');
+const els=[...document.querySelectorAll('.slide')];
+const total=els.length;
+const dotsEl=$('dots'),curEl=$('cur'),totEl=$('tot'),prev=$('prev'),next=$('next'),band=$('band');
+totEl.textContent=roman[total-1]||total;
+els.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.ariaLabel='Slide '+(i+1);b.onclick=()=>go(i);dotsEl.appendChild(b);});
+let cur=0,locked=false;
+function upd(){curEl.textContent=roman[cur]||cur+1;prev.disabled=cur===0;next.disabled=cur===total-1;[...dotsEl.children].forEach((d,i)=>d.classList.toggle('active',i===cur));}
+function sweep(){band.classList.remove('run');void band.offsetWidth;band.classList.add('run');}
+function go(i){if(locked||i===cur||i<0||i>=total)return;locked=true;sweep();els[cur].classList.remove('active');els[cur].classList.add('exit');els[i].classList.add('active');cur=i;upd();setTimeout(()=>{els.forEach(e=>e.classList.remove('exit'));locked=false;},620);}
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+window.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}});
+let wl=false;window.addEventListener('wheel',e=>{if(wl||Math.abs(e.deltaY)<30)return;wl=true;go(cur+(e.deltaY>0?1:-1));setTimeout(()=>wl=false,740);},{passive:true});
+upd();
+</script>
 </body>
 </html>
