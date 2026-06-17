@@ -209,6 +209,8 @@ ul.info{list-style:none;padding-left:0;margin:0;}
 .band.run{animation:sweep 580ms var(--ease);}
 @keyframes sweep{0%{transform:translateX(-105%);}52%{transform:translateX(0);}100%{transform:translateX(105%);}}
 
+/* ── title slide: hide pseudo-elements and background overlay ── */
+.title-s::before,.title-s::after{display:none!important;}
 /* ── responsive ── */
 @media(max-width:1120px){.grid4,.steps{grid-template-columns:repeat(2,1fr);}.slide{overflow-y:auto;align-content:start;}}
 @media(max-width:760px){
@@ -257,42 +259,40 @@ const slides=[
 
 
 // ── 1. TITLE ──────────────────────────────────────────────────────────────
-H`<section class="slide active" style="background:#fff;padding:0;display:flex;flex-direction:column;overflow:hidden;">
-  <div style="display:flex;flex-direction:column;height:100%;min-height:0;">
-    <!-- college header -->
-    <div style="flex-shrink:0;border-bottom:2px solid #1a3a5c;overflow:hidden;">
-      <img src="assets/slide1_logo.png" alt="DBIT" style="width:100%;display:block;max-height:24vh;object-fit:contain;object-position:center;background:#fff;"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-      <div style="display:none;padding:12px;text-align:center;font-size:11px;font-weight:700;color:#1a3a5c;">
-        Wayanamac Education Trust® &nbsp;|&nbsp; DON BOSCO INSTITUTE OF TECHNOLOGY, Bengaluru<br>
-        <b>Department of Computer Science &amp; Engineering</b>
+H`<section class="slide title-s active" style="background:#fff;padding:0;display:flex;flex-direction:column;overflow:hidden;">
+  <!-- college header - fixed height -->
+  <div style="flex:0 0 auto;border-bottom:2px solid #1a3a5c;overflow:hidden;max-height:28vh;">
+    <img src="assets/slide1_logo.png" alt="DBIT" style="width:100%;display:block;height:28vh;object-fit:contain;object-position:center;background:#fff;"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <div style="display:none;padding:12px;text-align:center;font-size:11px;font-weight:700;color:#1a3a5c;">
+      Wayanamac Education Trust® &nbsp;|&nbsp; DON BOSCO INSTITUTE OF TECHNOLOGY, Bengaluru<br>
+      <b>Department of Computer Science &amp; Engineering</b>
+    </div>
+  </div>
+  <!-- title block - fixed height -->
+  <div style="flex:0 0 auto;padding:clamp(8px,1.5vh,18px) 0;text-align:center;border-bottom:1px solid #e0e6ed;">
+    <div style="font-size:clamp(10px,1.1vw,13px);font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#1a3a5c;margin-bottom:8px;">Interdisciplinary Project Based Learning &nbsp;·&nbsp; B25PRJ28</div>
+    <h1 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,4.5vw,62px);font-weight:700;color:#1a3a5c;margin:0;line-height:1.05;">SpendWise</h1>
+    <p style="font-size:clamp(12px,1.3vw,17px);color:#5a6b7e;margin:5px 0 0;font-style:italic;font-family:'Playfair Display',serif;">Smart Personal Finance Management Platform</p>
+  </div>
+  <!-- team + guide - takes all remaining space -->
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;">
+    <div style="padding:clamp(10px,2vh,24px) clamp(20px,3vw,48px);border-right:1px solid #e0e6ed;display:flex;flex-direction:column;justify-content:center;">
+      <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:12px;">Project Team Members</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;">
+        ${[['Lekhan H R','1DB25CS098'],['Kushaal Gopinath','1DB25CS089'],['Manish B','1DB25CS106'],['Mallikarjun','1DB25CS102'],['Naveen Kumar','1DB25CS114'],['Kushal V N','1DB25CS090']].map(([n,u])=>`<div><div style="font-size:clamp(13px,1.2vw,16px);font-weight:700;color:#1a3a5c;">${n}</div><div style="font-size:10px;color:#8aa4be;font-weight:700;">${u}</div></div>`).join('')}
       </div>
     </div>
-    <!-- title block -->
-    <div style="flex-shrink:0;padding:clamp(10px,2vh,22px) 0;text-align:center;border-bottom:1px solid #e0e6ed;">
-      <div style="font-size:clamp(10px,1.1vw,13px);font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#1a3a5c;margin-bottom:10px;">Interdisciplinary Project Based Learning &nbsp;·&nbsp; B25PRJ28</div>
-      <h1 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,4.8vw,66px);font-weight:700;color:#1a3a5c;margin:0;line-height:1.05;">SpendWise</h1>
-      <p style="font-size:clamp(13px,1.35vw,18px);color:#5a6b7e;margin:6px 0 0;font-style:italic;font-family:'Playfair Display',serif;">Smart Personal Finance Management Platform</p>
-    </div>
-    <!-- team + guide -->
-    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;align-items:stretch;">
-      <div style="padding:clamp(10px,2vh,22px) clamp(20px,3vw,48px);border-right:1px solid #e0e6ed;display:flex;flex-direction:column;justify-content:center;">
-        <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:12px;">Project Team Members</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px 22px;">
-          ${[['Lekhan H R','1DB25CS098'],['Kushaal Gopinath','1DB25CS089'],['Manish B','1DB25CS106'],['Mallikarjun','1DB25CS102'],['Naveen Kumar','1DB25CS114'],['Kushal V N','1DB25CS090']].map(([n,u])=>`<div><div style="font-size:clamp(13px,1.2vw,16px);font-weight:700;color:#1a3a5c;">${n}</div><div style="font-size:10px;color:#8aa4be;font-weight:700;">${u}</div></div>`).join('')}
-        </div>
+    <div style="padding:clamp(10px,2vh,24px) clamp(20px,3vw,48px);display:flex;flex-direction:column;justify-content:center;">
+      <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:12px;">Guided By</div>
+      <div style="font-size:clamp(16px,1.7vw,22px);font-weight:700;color:#1a3a5c;">Prof. Komala D</div>
+      <div style="font-size:clamp(12px,1.1vw,14px);color:#5a6b7e;margin-top:7px;line-height:1.8;">
+        Associate Professor<br>
+        Dept. of Computer Science &amp; Engineering<br>
+        Don Bosco Institute of Technology<br>
+        Kumbalagodu, Bengaluru – 560074
       </div>
-      <div style="padding:clamp(10px,2vh,22px) clamp(20px,3vw,48px);display:flex;flex-direction:column;justify-content:center;">
-        <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:12px;">Guided By</div>
-        <div style="font-size:clamp(16px,1.7vw,22px);font-weight:700;color:#1a3a5c;">Prof. Komala D</div>
-        <div style="font-size:clamp(12px,1.1vw,14px);color:#5a6b7e;margin-top:7px;line-height:1.8;">
-          Associate Professor<br>
-          Dept. of Computer Science &amp; Engineering<br>
-          Don Bosco Institute of Technology<br>
-          Kumbalagodu, Bengaluru – 560074
-        </div>
-        <div style="margin-top:14px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#1a3a5c;">Academic Year 2025–2026</div>
-      </div>
+      <div style="margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#1a3a5c;">Academic Year 2025–2026</div>
     </div>
   </div>
 </section>`,
@@ -302,7 +302,7 @@ H`<section class="slide">
   <span class="kicker fade d1">Slide 02</span>
   <h2 class="fade d2">Contents</h2>
   <div class="grid3 fade d3" style="margin-top:4px;">
-    ${[[3,'Introduction'],[4,'Problem Statement'],[5,'Objectives'],[6,'Literature Survey'],[7,'Proposed Solution'],[8,'System Architecture'],[9,'Methodology / Working Principle'],[10,'Implementation'],[11,'App Screenshots'],[12,'Testing &amp; Validation'],[13,'Results &amp; Analysis'],[14,'Social Impact &amp; Sustainability'],[15,'Innovation &amp; Interdisciplinary'],[16,'Future Scope'],[17,'Conclusion'],[18,'Thank You / Q&amp;A']].map(([n,t])=>`<div class="card" style="display:flex;align-items:center;gap:13px;padding:11px 14px;border-left:3px solid var(--blue);"><span style="font-size:19px;font-weight:900;color:var(--blue-l);letter-spacing:-.04em;flex-shrink:0;font-family:'Playfair Display',serif;">${String(n).padStart(2,'0')}</span><span style="font-size:13px;font-weight:600;color:rgba(248,250,252,.85);">${t}</span></div>`).join('')}
+    ${[[3,'Introduction'],[4,'Problem Statement'],[5,'Objectives'],[6,'Literature Survey'],[7,'Proposed Solution'],[8,'System Architecture'],[9,'Methodology / Working Principle'],[10,'Implementation'],[11,'App Screenshots'],[12,'Testing &amp; Validation'],[13,'Results &amp; Analysis'],[14,'Social Impact &amp; Sustainability'],[15,'Innovation &amp; Interdisciplinary'],[16,'Future Scope'],[17,'Conclusion'],[18,'Thank You / Q&amp;A']].map(([n,t])=>`<div class="card" style="display:flex;align-items:center;gap:13px;padding:11px 14px;border-left:3px solid var(--blue);"><span style="font-size:19px;font-weight:900;color:var(--blue);letter-spacing:-.04em;flex-shrink:0;font-family:'Playfair Display',serif;">${String(n).padStart(2,'0')}</span><span style="font-size:13px;font-weight:600;color:var(--white);">${t}</span></div>`).join('')}
   </div>
 </section>`,
 
@@ -326,7 +326,7 @@ H`<section class="slide">
   <div class="pbox fade d3"><strong style="color:var(--white);">Background:</strong> Young adults and students across India lack one accessible, intelligent, free platform to track income, expenses, budgets, and savings goals together. Notebooks, spreadsheets, and memory-based tracking are time-consuming, error-prone, and provide no personalised guidance.</div>
   <div class="grid2 fade d4" style="gap:18px;align-items:start;">
     <div>
-      <div style="font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-l);margin-bottom:10px;">Why This Problem Matters</div>
+      <div style="font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Why This Problem Matters</div>
       <div style="display:grid;gap:8px;">
         <div class="card" style="border-left:3px solid var(--blue);padding:10px 14px;"><span style="font-weight:700;color:var(--white);">1 in 5</span> <span style="color:var(--muted);font-size:13px;">adults lack minimum financial literacy (OECD/INFE 2023)</span></div>
         <div class="card" style="border-left:3px solid var(--indigo);padding:10px 14px;"><span style="font-weight:700;color:var(--white);">Only 33%</span> <span style="color:var(--muted);font-size:13px;">worldwide are financially literate — S&amp;P Global Survey</span></div>
@@ -335,7 +335,7 @@ H`<section class="slide">
       </div>
     </div>
     <div>
-      <div style="font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-l);margin-bottom:10px;">Real-World Gaps</div>
+      <div style="font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Real-World Gaps</div>
       <div class="grid2" style="gap:9px;">
         <div class="card"><b>No Tracking</b><p>Expenses rarely recorded; patterns stay invisible.</p></div>
         <div class="card"><b>Manual Budgeting</b><p>Spreadsheet setup is tedious and error-prone.</p></div>
@@ -364,7 +364,7 @@ H`<section class="slide">
       <p>Improve student financial literacy through built-in beginner lessons on saving, SIP, ELSS, PPF, NPS, and equity investing.</p>
     </div>
   </div>
-  <div style="font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-l);margin-top:6px;" class="fade d4">Expected Outcomes</div>
+  <div style="font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-top:6px;" class="fade d4">Expected Outcomes</div>
   <div class="grid2 fade d4" style="gap:10px;margin-top:0;">
     <ul class="info" style="font-size:13px;"><li>View income, expenses, balance at a glance</li><li>Add and manage transactions with categories</li><li>Set monthly / category-wise budgets with alerts</li><li>Track savings goals with deadlines and progress</li></ul>
     <ul class="info" style="font-size:13px;"><li>View pie and bar chart spending reports</li><li>Receive push notifications at 80% and 100% budget</li><li>Chat with AI assistant for financial advice</li><li>Learn investing basics step by step inside the app</li></ul>
@@ -375,7 +375,7 @@ H`<section class="slide">
 H`<section class="slide">
   <span class="kicker fade d1">Slide 06</span>
   <h2 class="fade d2">Literature Survey</h2>
-  <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin-bottom:6px;" class="fade d3">Existing Solutions &amp; Limitations</div>
+  <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;" class="fade d3">Existing Solutions &amp; Limitations</div>
   <table class="tbl fade d3">
     <thead><tr><th style="width:21%;">Work / Source</th><th style="width:23%;">Focus Area</th><th style="width:25%;">Key Finding</th><th>Limitation</th></tr></thead>
     <tbody>
@@ -388,7 +388,7 @@ H`<section class="slide">
     </tbody>
   </table>
   <div class="card fade d4" style="border-left:3px solid var(--blue);padding:10px 16px;margin-top:4px;">
-    <span style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);">Gap Identified</span>
+    <span style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);">Gap Identified</span>
     <span style="font-size:13px;color:var(--muted);margin-left:10px;">No existing free tool combines AI insights, expense tracking, visual reports, and financial education in one cross-platform app without bank linking.</span>
   </div>
 </section>`,
@@ -408,18 +408,18 @@ H`<section class="slide">
     </div>
     <div style="display:grid;gap:10px;">
       <div class="card" style="border-left:3px solid var(--blue);padding:16px 18px;">
-        <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin-bottom:10px;">Key Advantages</div>
+        <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Key Advantages</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
-          ${[['100% Free','No subscription, no paywalls'],['No Bank Link','Full privacy preserved'],['Offline-First','Works without internet'],['Open Source','MIT licence on GitHub'],['AI Health Score','0–100 personalised metric'],['Education Built-in','Finance learning inside app']].map(([k,v])=>`<div style="padding:9px 11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);"><div style="font-weight:700;font-size:12px;color:var(--blue-xl);">${k}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${v}</div></div>`).join('')}
+          ${[['100% Free','No subscription, no paywalls'],['No Bank Link','Full privacy preserved'],['Offline-First','Works without internet'],['Open Source','MIT licence on GitHub'],['AI Health Score','0–100 personalised metric'],['Education Built-in','Finance learning inside app']].map(([k,v])=>`<div style="padding:9px 11px;background:rgba(26,58,92,.04);border:1px solid rgba(26,58,92,.1);"><div style="font-weight:700;font-size:12px;color:var(--blue);">${k}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${v}</div></div>`).join('')}
         </div>
       </div>
       <div class="card" style="padding:12px 16px;">
         <div style="font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Why This Approach Was Chosen</div>
-        <p style="font-size:13px;color:rgba(248,250,252,.75);line-height:1.6;">Existing tools are either too expensive, require bank linking, or miss the education component. SpendWise addresses every gap — free, private, intelligent, and educational.</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;">Existing tools are either too expensive, require bank linking, or miss the education component. SpendWise addresses every gap — free, private, intelligent, and educational.</p>
       </div>
       <div class="card" style="padding:10px 16px;display:flex;align-items:center;gap:12px;">
         <div style="width:8px;height:8px;background:var(--blue);border-radius:50%;flex-shrink:0;box-shadow:0 0 8px var(--glow);"></div>
-        <div><div style="font-size:12px;font-weight:700;color:var(--blue-xl);">spendwisev2.vercel.app</div><div style="font-size:11px;color:var(--muted);">github.com/lekhanpro/spendwisev2</div></div>
+        <div><div style="font-size:12px;font-weight:700;color:var(--blue);">spendwisev2.vercel.app</div><div style="font-size:11px;color:var(--muted);">github.com/lekhanpro/spendwisev2</div></div>
       </div>
     </div>
   </div>
@@ -433,45 +433,45 @@ H`<section class="slide" style="align-content:start;padding-top:clamp(72px,7vh,9
     <svg viewBox="0 0 960 370" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" font-family="Inter,system-ui,sans-serif">
       <defs>
         <marker id="ab" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#3b82f6"/></marker>
-        <marker id="aw" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="rgba(255,255,255,.35)"/></marker>
+        <marker id="aw" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#8aa4be"/></marker>
         <marker id="at" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#14b8a6"/></marker>
       </defs>
       <!-- USER -->
       <rect x="380" y="2" width="200" height="34" rx="4" fill="#3b82f6"/>
-      <text x="480" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">USER</text>
-      <text x="480" y="29" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.8)">Android · iOS · Web Browser</text>
+      <text x="480" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="#1a3a5c">USER</text>
+      <text x="480" y="29" text-anchor="middle" font-size="8" fill="#1e293b">Android · iOS · Web Browser</text>
       <line x1="480" y1="36" x2="480" y2="50" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#ab)"/>
       <!-- REACT NATIVE -->
       <rect x="160" y="52" width="640" height="36" rx="4" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.4)" stroke-width="1.5"/>
-      <text x="480" y="67" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">React Native 0.76 + Expo SDK 52</text>
-      <text x="480" y="81" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">TypeScript · Expo Router · Context API · AsyncStorage · react-native-chart-kit</text>
+      <text x="480" y="67" text-anchor="middle" font-size="11" font-weight="800" fill="#1a3a5c">React Native 0.76 + Expo SDK 52</text>
+      <text x="480" y="81" text-anchor="middle" font-size="8" fill="#5a6b7e">TypeScript · Expo Router · Context API · AsyncStorage · react-native-chart-kit</text>
       <!-- fan lines -->
-      <polyline points="480,88 480,104 55,104 55,118" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" marker-end="url(#aw)"/>
-      <polyline points="480,88 480,104 207,104 207,118" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" marker-end="url(#aw)"/>
-      <polyline points="480,88 480,104 360,104 360,118" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" marker-end="url(#aw)"/>
-      <polyline points="480,88 480,104 600,104 600,118" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" marker-end="url(#aw)"/>
-      <polyline points="480,88 480,104 752,104 752,118" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" marker-end="url(#aw)"/>
-      <polyline points="480,88 480,104 905,104 905,118" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" marker-end="url(#aw)"/>
+      <polyline points="480,88 480,104 55,104 55,118" fill="none" stroke="rgba(26,58,92,.25)" stroke-width="1" marker-end="url(#aw)"/>
+      <polyline points="480,88 480,104 207,104 207,118" fill="none" stroke="rgba(26,58,92,.25)" stroke-width="1" marker-end="url(#aw)"/>
+      <polyline points="480,88 480,104 360,104 360,118" fill="none" stroke="rgba(26,58,92,.25)" stroke-width="1" marker-end="url(#aw)"/>
+      <polyline points="480,88 480,104 600,104 600,118" fill="none" stroke="rgba(26,58,92,.25)" stroke-width="1" marker-end="url(#aw)"/>
+      <polyline points="480,88 480,104 752,104 752,118" fill="none" stroke="rgba(26,58,92,.25)" stroke-width="1" marker-end="url(#aw)"/>
+      <polyline points="480,88 480,104 905,104 905,118" fill="none" stroke="rgba(26,58,92,.25)" stroke-width="1" marker-end="url(#aw)"/>
       <!-- 6 modules -->
-      ${[[0,'Dashboard','Balance·Charts','Recent Txns',55],[148,'Transactions','Add·Edit·Delete','Categories',207],[300,'Budget','Cat. Limits','Progress·Alerts',360],[548,'Goals','Target·Deadline','Progress',600],[700,'Reports','Pie·Bar Charts','Weekly/Monthly',752],[852,'Settings','Currency·Theme','Notifications',905]].map(([x,t,s1,s2,cx])=>`<rect x="${x}" y="118" width="112" height="44" rx="3" fill="rgba(255,255,255,.05)" stroke="rgba(59,130,246,.2)" stroke-width="1"/><text x="${cx}" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#e2e8f0">${t}</text><text x="${cx}" y="147" text-anchor="middle" font-size="7" fill="#64748b">${s1}</text><text x="${cx}" y="157" text-anchor="middle" font-size="7" fill="#64748b">${s2}</text>`).join('')}
+      ${[[0,'Dashboard','Balance·Charts','Recent Txns',55],[148,'Transactions','Add·Edit·Delete','Categories',207],[300,'Budget','Cat. Limits','Progress·Alerts',360],[548,'Goals','Target·Deadline','Progress',600],[700,'Reports','Pie·Bar Charts','Weekly/Monthly',752],[852,'Settings','Currency·Theme','Notifications',905]].map(([x,t,s1,s2,cx])=>`<rect x="${x}" y="118" width="112" height="44" rx="3" fill="rgba(26,58,92,.06)" stroke="rgba(59,130,246,.2)" stroke-width="1"/><text x="${cx}" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${t}</text><text x="${cx}" y="147" text-anchor="middle" font-size="7" fill="#64748b">${s1}</text><text x="${cx}" y="157" text-anchor="middle" font-size="7" fill="#64748b">${s2}</text>`).join('')}
       <!-- bus to Firebase -->
-      ${[55,207,360,600,752,905].map(cx=>`<polyline points="${cx},162 ${cx},188 480,188" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1"/>`).join('')}
+      ${[55,207,360,600,752,905].map(cx=>`<polyline points="${cx},162 ${cx},188 480,188" fill="none" stroke="rgba(26,58,92,.18)" stroke-width="1"/>`).join('')}
       <line x1="480" y1="188" x2="480" y2="200" stroke="rgba(59,130,246,.5)" stroke-width="1.5" marker-end="url(#ab)"/>
       <!-- FIREBASE -->
       <rect x="8" y="202" width="620" height="74" rx="4" fill="rgba(59,130,246,.08)" stroke="rgba(59,130,246,.35)" stroke-width="1.5"/>
       <text x="20" y="215" font-size="8" font-weight="800" letter-spacing="2" fill="#93c5fd">FIREBASE BACKEND</text>
-      <rect x="16" y="220" width="130" height="48" rx="3" fill="rgba(255,255,255,.05)" stroke="rgba(59,130,246,.3)" stroke-width="1"/>
-      <text x="81" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="#e2e8f0">Firebase Auth</text>
+      <rect x="16" y="220" width="130" height="48" rx="3" fill="rgba(26,58,92,.06)" stroke="rgba(59,130,246,.3)" stroke-width="1"/>
+      <text x="81" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">Firebase Auth</text>
       <text x="81" y="249" text-anchor="middle" font-size="7" fill="#64748b">OAuth 2.0 · Google Sign-In</text>
       <text x="81" y="260" text-anchor="middle" font-size="7" fill="#64748b">Email/Password · TLS 1.3</text>
       <line x1="146" y1="244" x2="162" y2="244" stroke="#3b82f6" stroke-width="1" marker-end="url(#ab)"/>
-      <rect x="164" y="220" width="148" height="48" rx="3" fill="rgba(255,255,255,.05)" stroke="rgba(59,130,246,.4)" stroke-width="1.5"/>
-      <text x="238" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="#e2e8f0">Realtime Database</text>
+      <rect x="164" y="220" width="148" height="48" rx="3" fill="rgba(26,58,92,.06)" stroke="rgba(59,130,246,.4)" stroke-width="1.5"/>
+      <text x="238" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">Realtime Database</text>
       <text x="238" y="249" text-anchor="middle" font-size="7" fill="#64748b">NoSQL · Per-user isolation</text>
       <text x="238" y="260" text-anchor="middle" font-size="7" fill="#64748b">Sync &lt;200ms · Offline-first</text>
       <line x1="312" y1="244" x2="328" y2="244" stroke="#3b82f6" stroke-width="1" marker-end="url(#ab)"/>
-      <rect x="330" y="220" width="130" height="48" rx="3" fill="rgba(255,255,255,.05)" stroke="rgba(59,130,246,.2)" stroke-width="1"/>
-      <text x="395" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="#e2e8f0">Security Rules</text>
+      <rect x="330" y="220" width="130" height="48" rx="3" fill="rgba(26,58,92,.06)" stroke="rgba(59,130,246,.2)" stroke-width="1"/>
+      <text x="395" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">Security Rules</text>
       <text x="395" y="249" text-anchor="middle" font-size="7" fill="#64748b">auth.uid == userId</text>
       <text x="395" y="260" text-anchor="middle" font-size="7" fill="#64748b">GDPR-aligned</text>
       <rect x="12" y="270" width="608" height="12" rx="2" fill="rgba(59,130,246,.06)"/>
@@ -479,23 +479,23 @@ H`<section class="slide" style="align-content:start;padding-top:clamp(72px,7vh,9
       <!-- Notifications -->
       <rect x="640" y="202" width="140" height="74" rx="4" fill="rgba(20,184,166,.08)" stroke="rgba(20,184,166,.4)" stroke-width="1.5"/>
       <text x="710" y="215" text-anchor="middle" font-size="8" font-weight="800" letter-spacing="1.5" fill="#2dd4bf">NOTIFICATIONS</text>
-      <text x="710" y="228" text-anchor="middle" font-size="8" font-weight="600" fill="#e2e8f0">Expo Notifications</text>
+      <text x="710" y="228" text-anchor="middle" font-size="8" font-weight="600" fill="#1e293b">Expo Notifications</text>
       <text x="710" y="241" text-anchor="middle" font-size="7" fill="#64748b">Budget Alert 80% / 100%</text>
       <text x="710" y="253" text-anchor="middle" font-size="7" fill="#64748b">Daily Reminder 8 PM</text>
       <text x="710" y="265" text-anchor="middle" font-size="7" fill="#64748b">Weekly AI Summary</text>
       <line x1="628" y1="235" x2="638" y2="235" stroke="#14b8a6" stroke-width="1" marker-end="url(#at)"/>
       <!-- Deploy -->
-      <rect x="794" y="202" width="156" height="74" rx="4" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+      <rect x="794" y="202" width="156" height="74" rx="4" fill="rgba(255,255,255,.04)" stroke="rgba(26,58,92,.2)" stroke-width="1"/>
       <text x="872" y="215" text-anchor="middle" font-size="7.5" font-weight="800" letter-spacing="1" fill="#64748b">DEPLOY / CI-CD</text>
-      <text x="872" y="230" text-anchor="middle" font-size="9" font-weight="700" fill="#e2e8f0">EAS Build → APK/AAB</text>
-      <text x="872" y="244" text-anchor="middle" font-size="9" font-weight="700" fill="#e2e8f0">Vercel · GitHub Actions</text>
+      <text x="872" y="230" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">EAS Build → APK/AAB</text>
+      <text x="872" y="244" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">Vercel · GitHub Actions</text>
       <text x="872" y="258" text-anchor="middle" font-size="7" fill="#64748b">Web PWA · CI/CD Pipeline</text>
       <!-- AI layer connector -->
       <polyline points="238,284 238,305 480,305 480,316" fill="none" stroke="rgba(59,130,246,.3)" stroke-width="1" marker-end="url(#ab)"/>
       <!-- AI LAYER -->
       <rect x="8" y="318" width="942" height="46" rx="4" fill="rgba(59,130,246,.18)" stroke="rgba(59,130,246,.5)" stroke-width="1.5"/>
       <text x="20" y="330" font-size="7.5" font-weight="800" letter-spacing="2.5" fill="#93c5fd">AI &amp; INTELLIGENCE LAYER</text>
-      ${[['8','Groq API','REST·JSON',58],['140','LLaMA 3.3 70B','Meta·70B',204],['292','Health Score','0–100·Goals',355],['440','Recommendations','Personalised',508],['600','Weekly Summary','Mon 9AM·Push',665],['752','Investment Edu.','SIP·ELSS·PPF·NPS',835]].map(([x,t,s,cx],i,arr)=>`<rect x="${x}" y="333" width="${i===arr.length-1?'168':'126'}" height="26" rx="2" fill="rgba(15,23,42,.6)" stroke="rgba(59,130,246,.4)" stroke-width="1"/><text x="${cx}" y="344" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">${t}</text><text x="${cx}" y="354" text-anchor="middle" font-size="7" fill="#93c5fd">${s}</text>`).join('')}
+      ${[['8','Groq API','REST·JSON',58],['140','LLaMA 3.3 70B','Meta·70B',204],['292','Health Score','0–100·Goals',355],['440','Recommendations','Personalised',508],['600','Weekly Summary','Mon 9AM·Push',665],['752','Investment Edu.','SIP·ELSS·PPF·NPS',835]].map(([x,t,s,cx],i,arr)=>`<rect x="${x}" y="333" width="${i===arr.length-1?'168':'126'}" height="26" rx="2" fill="rgba(15,23,42,.6)" stroke="rgba(59,130,246,.4)" stroke-width="1"/><text x="${cx}" y="344" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1a3a5c">${t}</text><text x="${cx}" y="354" text-anchor="middle" font-size="7" fill="#93c5fd">${s}</text>`).join('')}
       ${[134,286,436,596,748].map(x=>`<line x1="${x}" y1="346" x2="${+x+8}" y2="346" stroke="#3b82f6" stroke-width="1" marker-end="url(#ab)"/>`).join('')}
     </svg>
   </div>
@@ -513,7 +513,7 @@ H`<section class="slide">
         const x=i*160+8, cx=x+72;
         const cols=['#3b82f6','#6366f1','#0ea5e9','#14b8a6','#8b5cf6','#22d3ee'];
         const c=cols[i];
-        return `<rect x="${x}" y="4" width="144" height="122" rx="6" fill="rgba(255,255,255,.05)" stroke="${c}" stroke-width="1.5"/>
+        return `<rect x="${x}" y="4" width="144" height="122" rx="6" fill="rgba(26,58,92,.06)" stroke="${c}" stroke-width="1.5"/>
         <rect x="${x}" y="4" width="144" height="28" rx="6" fill="${c}" opacity=".25"/>
         <rect x="${x}" y="26" width="144" height="6" fill="${c}" opacity=".15"/>
         <text x="${cx}" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="${c}">${n} · ${t}</text>
@@ -537,16 +537,16 @@ H`<section class="slide">
   <h2 class="fade d2">Implementation</h2>
   <div class="grid2 fade d3" style="gap:20px;align-items:start;">
     <div>
-      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin-bottom:8px;">Subsystem Development</div>
+      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;">Subsystem Development</div>
       <div style="display:grid;gap:7px;">
-        ${[['01','Authentication','Firebase Auth · Google Sign-In · OAuth 2.0 · TLS 1.3 encryption'],['02','Database Design','Hierarchical NoSQL: /users/{id}/transactions, budgets, goals, settings'],['03','AI Integration','REST calls to Groq API with structured JSON prompts; health score 0–100'],['04','Notifications','Budget alerts at 80%/100% threshold; daily 8 PM reminder via Expo'],['05','Navigation','File-based Expo Router · 7 tabs · auth-stack separation'],['06','Deployment','EAS Build → APK; Vercel → Web PWA; GitHub Actions → CI/CD']].map(([n,ti,de])=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.12);"><span style="font-size:12px;font-weight:900;color:var(--blue-l);flex-shrink:0;width:18px;">${n}</span><div><div style="font-size:13px;font-weight:700;color:var(--white);">${ti}</div><div style="font-size:11.5px;color:var(--muted);margin-top:1px;">${de}</div></div></div>`).join('')}
+        ${[['01','Authentication','Firebase Auth · Google Sign-In · OAuth 2.0 · TLS 1.3 encryption'],['02','Database Design','Hierarchical NoSQL: /users/{id}/transactions, budgets, goals, settings'],['03','AI Integration','REST calls to Groq API with structured JSON prompts; health score 0–100'],['04','Notifications','Budget alerts at 80%/100% threshold; daily 8 PM reminder via Expo'],['05','Navigation','File-based Expo Router · 7 tabs · auth-stack separation'],['06','Deployment','EAS Build → APK; Vercel → Web PWA; GitHub Actions → CI/CD']].map(([n,ti,de])=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.12);"><span style="font-size:12px;font-weight:900;color:var(--blue);flex-shrink:0;width:18px;">${n}</span><div><div style="font-size:13px;font-weight:700;color:var(--white);">${ti}</div><div style="font-size:11.5px;color:var(--muted);margin-top:1px;">${de}</div></div></div>`).join('')}
       </div>
     </div>
     <div>
-      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin-bottom:8px;">Hardware / Software Components</div>
+      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;">Hardware / Software Components</div>
       <div class="card" style="padding:14px 16px;">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          ${[['Frontend','React Native + Expo'],['Language','TypeScript'],['Auth','Firebase Auth'],['Database','Firebase Realtime DB'],['AI Engine','LLaMA 3.3 70B / Groq'],['Notifications','Expo Notifications'],['Build','EAS Build'],['Hosting','Vercel + GitHub'],['Charts','react-native-chart-kit'],['Navigation','Expo Router']].map(([k,v])=>`<div style="padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);"><div style="font-size:10px;color:var(--muted);font-weight:600;">${k}</div><div style="font-size:13px;font-weight:700;color:var(--white);">${v}</div></div>`).join('')}
+          ${[['Frontend','React Native + Expo'],['Language','TypeScript'],['Auth','Firebase Auth'],['Database','Firebase Realtime DB'],['AI Engine','LLaMA 3.3 70B / Groq'],['Notifications','Expo Notifications'],['Build','EAS Build'],['Hosting','Vercel + GitHub'],['Charts','react-native-chart-kit'],['Navigation','Expo Router']].map(([k,v])=>`<div style="padding:8px 10px;background:rgba(26,58,92,.03);border:1px solid rgba(26,58,92,.08);"><div style="font-size:10px;color:var(--muted);font-weight:600;">${k}</div><div style="font-size:13px;font-weight:700;color:var(--white);">${v}</div></div>`).join('')}
         </div>
       </div>
     </div>
@@ -560,9 +560,9 @@ H`<section class="slide">
   <div class="fade d3" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;height:calc(100vh - 260px);">
     ${[['dashboard','Dashboard','Balance · Income · Expenses · Recent Transactions'],['transactions','Transactions','Add · Edit · Delete · Categories · Notes'],['budget','Budget','Category Limits · Progress Bars · Alerts'],['reports','Reports','Pie Charts · Bar Charts · Weekly / Monthly']].map(([n,l,d])=>`
     <div style="display:flex;flex-direction:column;border:1px solid rgba(59,130,246,.2);border-radius:8px;overflow:hidden;height:100%;">
-      <div style="flex:1;min-height:0;background:rgba(15,23,42,.9);position:relative;">
+      <div style="flex:1;min-height:0;background:rgba(240,244,248,.95);position:relative;">
         <img src="assets/screenshots/${n}.png" alt="${l}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--blue-l);font-size:11px;font-weight:700;text-transform:uppercase;"><div style="font-size:28px;">📱</div>${l}</div>
+        <div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--blue);font-size:11px;font-weight:700;text-transform:uppercase;"><div style="font-size:28px;">📱</div>${l}</div>
       </div>
       <div style="padding:10px 14px;background:rgba(59,130,246,.07);border-top:1px solid rgba(59,130,246,.15);flex-shrink:0;">
         <div style="font-weight:800;font-size:13px;color:var(--white);">${l}</div>
@@ -570,7 +570,7 @@ H`<section class="slide">
       </div>
     </div>`).join('')}
   </div>
-  <p class="fade d4" style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;">Live at <strong style="color:var(--blue-xl);">spendwisev2.vercel.app</strong> &nbsp;·&nbsp; APK at <strong style="color:var(--blue-xl);">github.com/lekhanpro/spendwisev2/releases</strong></p>
+  <p class="fade d4" style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;">Live at <strong style="color:var(--blue);">spendwisev2.vercel.app</strong> &nbsp;·&nbsp; APK at <strong style="color:var(--blue);">github.com/lekhanpro/spendwisev2/releases</strong></p>
 </section>`,
 
 // ── 12. TESTING & VALIDATION ──────────────────────────────────────────────
@@ -606,7 +606,7 @@ H`<section class="slide">
   <h2 class="fade d2">Results &amp; Analysis</h2>
   <div class="grid2 fade d3" style="gap:24px;align-items:start;">
     <div>
-      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin-bottom:10px;">What Worked Well</div>
+      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">What Worked Well</div>
       <ul class="info" style="margin-bottom:14px;">
         <li>Real-time sync &lt;200ms confirmed across all devices</li>
         <li>Offline-first queue: 100% success rate with zero data loss</li>
@@ -621,12 +621,12 @@ H`<section class="slide">
       </div>
     </div>
     <div>
-      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin-bottom:10px;">Improvements Made</div>
+      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Improvements Made</div>
       <div style="display:grid;gap:8px;margin-bottom:14px;">
         ${[['Query Optimisation','Batched Firebase reads reduced cold-start latency by 40%'],['AI Response Cache','Repeated queries served from local cache; API calls down 60%'],['Chart Performance','Memoised chart data; 120ms render on mid-range devices'],['Notification Timing','Refined scheduler reduces battery impact by ~15%']].map(([t,d])=>`<div class="card" style="padding:10px 14px;"><b style="color:var(--white);font-size:13px;">${t}</b><p style="margin-top:3px;font-size:12px;">${d}</p></div>`).join('')}
       </div>
       <div class="card" style="border-left:3px solid var(--blue);padding:12px 16px;">
-        <b style="color:var(--blue-xl);">Final Outcome</b>
+        <b style="color:var(--blue);">Final Outcome</b>
         <p style="margin-top:5px;">A stable, production-ready cross-platform app delivering measurable improvements in student financial awareness and spending discipline.</p>
       </div>
     </div>
@@ -665,7 +665,7 @@ H`<section class="slide">
   <h2 class="fade d2">Innovation &amp; Interdisciplinary Contribution</h2>
   <div class="grid2 fade d3" style="gap:22px;align-items:start;margin-top:6px;">
     <div>
-      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin-bottom:8px;">Role of Each Discipline</div>
+      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;">Role of Each Discipline</div>
       <table class="tbl">
         <thead><tr><th style="width:36%;">Discipline</th><th>Contribution</th></tr></thead>
         <tbody>
@@ -681,15 +681,15 @@ H`<section class="slide">
     </div>
     <div style="display:grid;gap:10px;">
       <div class="card" style="border-left:4px solid var(--blue);padding:16px 18px;">
-        <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin-bottom:8px;">Unique Aspects</div>
-        <p style="font-size:13px;color:rgba(248,250,252,.8);line-height:1.65;">First free tool to combine an <strong style="color:var(--white);">AI financial health score (0–100)</strong> with expense tracking, visual reports, and investment education in one cross-platform app — with <strong style="color:var(--white);">no bank linking required</strong>.</p>
+        <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;">Unique Aspects</div>
+        <p style="font-size:13px;color:var(--white);line-height:1.65;">First free tool to combine an <strong style="color:var(--white);">AI financial health score (0–100)</strong> with expense tracking, visual reports, and investment education in one cross-platform app — with <strong style="color:var(--white);">no bank linking required</strong>.</p>
       </div>
       <div class="card" style="padding:14px 16px;">
         <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Feature Comparison</div>
         <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px;">
           <div style="color:var(--muted);font-weight:700;font-size:10px;">Feature</div>
           ${['SpendWise','Mint','YNAB','Pennywise'].map(a=>`<div style="color:${a==='SpendWise'?'var(--blue-xl)':'var(--muted)'};font-weight:700;font-size:10px;">${a}</div>`).join('')}
-          ${[['AI Insights','✓','✗','✗','✓'],['Free','✓','✓','Paid','✗'],['Offline Mode','✓','✗','✓','✗'],['No Bank Link','✓','✗','✓','✗'],['Education','✓','✗','✗','✗']].map(([f,...v])=>`<div style="padding:3px 0;border-top:1px solid rgba(255,255,255,.05);font-size:10px;color:rgba(255,255,255,.6);">${f}</div>${v.map((val,i)=>`<div style="padding:3px 0;border-top:1px solid rgba(255,255,255,.05);font-size:11px;font-weight:700;color:${i===0?'var(--blue-l)':val==='✓'?'var(--muted)':'#475569'};">${val}</div>`).join('')}`).join('')}
+          ${[['AI Insights','✓','✗','✗','✓'],['Free','✓','✓','Paid','✗'],['Offline Mode','✓','✗','✓','✗'],['No Bank Link','✓','✗','✓','✗'],['Education','✓','✗','✗','✗']].map(([f,...v])=>`<div style="padding:3px 0;border-top:1px solid rgba(26,58,92,.08);font-size:10px;color:var(--muted);">${f}</div>${v.map((val,i)=>`<div style="padding:3px 0;border-top:1px solid rgba(26,58,92,.08);font-size:11px;font-weight:700;color:${i===0?'var(--blue-l)':val==='✓'?'var(--muted)':'#475569'};">${val}</div>`).join('')}`).join('')}
         </div>
       </div>
     </div>
@@ -723,7 +723,7 @@ H`<section class="slide">
   <div class="grid2 fade d3" style="gap:28px;">
     <div>
       <p class="lead" style="font-size:16px;">SpendWise successfully combines technology and financial literacy — helping users track, understand, and improve their finances. <strong style="color:var(--white);">All three objectives were achieved.</strong></p>
-      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin:16px 0 8px;">Project Summary</div>
+      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin:16px 0 8px;">Project Summary</div>
       <ul class="info">
         <li>Cross-platform Android APK + Web PWA deployed and live</li>
         <li>AI health score (0–100) integrated via LLaMA 3.3 70B / Groq</li>
@@ -732,30 +732,30 @@ H`<section class="slide">
         <li>Investment education accessible to all users at zero cost</li>
         <li>Open-source under MIT licence on GitHub</li>
       </ul>
-      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l);margin:14px 0 8px;">Key Learnings</div>
+      <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin:14px 0 8px;">Key Learnings</div>
       <p style="font-size:13px;color:var(--muted);line-height:1.65;">Integrating AI into a mobile app requires careful prompt engineering and response caching. Firebase offline-first architecture demands rigorous queue-management logic. React Native's cross-platform capability dramatically reduces development effort.</p>
     </div>
     <div style="display:grid;gap:12px;">
       <div class="card" style="border-left:4px solid var(--blue);padding:24px 22px;">
-        <h3 style="font-family:'Playfair Display',serif;font-style:italic;color:var(--blue-xl);line-height:1.45;font-size:clamp(16px,1.6vw,22px);">"SpendWise validates that AI can make financial management accessible, intelligent, and free for every student."</h3>
+        <h3 style="font-family:'Playfair Display',serif;font-style:italic;color:var(--blue);line-height:1.45;font-size:clamp(16px,1.6vw,22px);">"SpendWise validates that AI can make financial management accessible, intelligent, and free for every student."</h3>
       </div>
       <div class="card" style="padding:14px 18px;">
         <div style="font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Final Outcome</div>
-        <p style="font-size:13px;color:rgba(248,250,252,.75);line-height:1.6;">A production-ready, fully free, open-source platform that demonstrably improves financial awareness and spending discipline in students — with measurable metrics backing every claim.</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;">A production-ready, fully free, open-source platform that demonstrably improves financial awareness and spending discipline in students — with measurable metrics backing every claim.</p>
       </div>
       <div class="card" style="padding:10px 16px;display:flex;align-items:center;gap:12px;">
         <div style="width:8px;height:8px;background:var(--blue);border-radius:50%;box-shadow:0 0 8px var(--glow);flex-shrink:0;"></div>
-        <div><div style="font-size:13px;font-weight:700;color:var(--blue-xl);">spendwisev2.vercel.app</div><div style="font-size:11px;color:var(--muted);">github.com/lekhanpro/spendwisev2</div></div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--blue);">spendwisev2.vercel.app</div><div style="font-size:11px;color:var(--muted);">github.com/lekhanpro/spendwisev2</div></div>
       </div>
     </div>
   </div>
 </section>`,
 
 // ── 18. THANK YOU ─────────────────────────────────────────────────────────
-H`<section class="slide" style="text-align:center;justify-items:center;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(59,130,246,.14),transparent 60%),linear-gradient(160deg,#0f172a,#0f1e32,#0f172a);">
+H`<section class="slide" style="text-align:center;justify-items:center;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(26,58,92,.07),transparent 60%),linear-gradient(160deg,#f0f4f8,#eef3f9,#f0f4f8);">
   <span class="kicker fade d1" style="justify-self:center;">Slide 18</span>
   <div class="fade d2">
-    <h1 style="font-size:clamp(52px,8vw,108px);font-weight:700;color:var(--white);line-height:.95;letter-spacing:-.025em;">Thank <span style="color:var(--blue-l);font-style:italic;">You.</span></h1>
+    <h1 style="font-size:clamp(52px,8vw,108px);font-weight:700;color:var(--white);line-height:.95;letter-spacing:-.025em;">Thank <span style="color:var(--blue);font-style:italic;">You.</span></h1>
     <div style="display:flex;align-items:center;justify-content:center;gap:20px;margin:18px auto 0;width:min(300px,58vw);">
       <div style="flex:1;height:1px;background:rgba(59,130,246,.3);"></div>
       <div style="width:8px;height:8px;transform:rotate(45deg);background:var(--blue);box-shadow:0 0 10px var(--glow);"></div>
@@ -765,30 +765,30 @@ H`<section class="slide" style="text-align:center;justify-items:center;backgroun
   <p class="fade d3" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(14px,1.45vw,20px);color:var(--muted);max-width:640px;margin:0 auto;line-height:1.6;">SpendWise demonstrates that AI-powered financial management can be accessible, intelligent, and free — bridging the gap between technology and financial literacy for every student.</p>
   <div class="fade d4" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(620px,80vw);margin:0 auto;">
     <div style="border:1px solid rgba(59,130,246,.25);padding:13px 18px;text-align:center;background:rgba(59,130,246,.06);">
-      <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--blue-l);margin-bottom:5px;">Live Application</div>
+      <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:5px;">Live Application</div>
       <div style="font-size:13px;font-weight:700;color:var(--white);">spendwisev2.vercel.app</div>
     </div>
     <div style="border:1px solid rgba(59,130,246,.25);padding:13px 18px;text-align:center;background:rgba(59,130,246,.06);">
-      <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--blue-l);margin-bottom:5px;">Source Code · MIT</div>
+      <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:5px;">Source Code · MIT</div>
       <div style="font-size:13px;font-weight:700;color:var(--white);">github.com/lekhanpro/spendwisev2</div>
     </div>
   </div>
   <div class="fade d4" style="border-top:1px solid rgba(255,255,255,.08);padding-top:16px;display:grid;grid-template-columns:1fr auto;gap:32px;width:min(720px,86vw);margin:0 auto;">
     <div>
-      <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--blue-l);margin-bottom:9px;">Project Team</div>
+      <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:9px;">Project Team</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 20px;">
-        ${[['Lekhan H R','1DB25CS098'],['Kushaal Gopinath','1DB25CS089'],['Manish B','1DB25CS106'],['Mallikarjun','1DB25CS102'],['Naveen Kumar','1DB25CS114'],['Kushal V N','1DB25CS090']].map(([n,u])=>`<div style="font-size:12px;color:rgba(248,250,252,.75);">${n} <span style="color:var(--muted2);font-size:10px;">${u}</span></div>`).join('')}
+        ${[['Lekhan H R','1DB25CS098'],['Kushaal Gopinath','1DB25CS089'],['Manish B','1DB25CS106'],['Mallikarjun','1DB25CS102'],['Naveen Kumar','1DB25CS114'],['Kushal V N','1DB25CS090']].map(([n,u])=>`<div style="font-size:12px;color:var(--muted);">${n} <span style="color:var(--muted2);font-size:10px;">${u}</span></div>`).join('')}
       </div>
     </div>
     <div style="text-align:right;">
-      <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--blue-l);margin-bottom:9px;">Under the Guidance of</div>
+      <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:9px;">Under the Guidance of</div>
       <div style="font-size:14px;font-weight:700;color:var(--white);">Prof. Komala D</div>
       <div style="font-size:11px;color:var(--muted);margin-top:3px;">Dept. of Computer Science &amp; Engineering</div>
       <div style="font-size:11px;color:var(--muted);">Don Bosco Institute of Technology</div>
       <div style="font-size:11px;color:var(--muted2);margin-top:5px;">IPBL · B25PRJ28 · 2025–2026</div>
     </div>
   </div>
-  <p style="font-size:11px;color:rgba(255,255,255,.2);margin-top:6px;" class="fade d4">We welcome your questions.</p>
+  <p style="font-size:11px;color:var(--muted);margin-top:6px;" class="fade d4">We welcome your questions.</p>
 </section>`
 
 ]; // end slides
