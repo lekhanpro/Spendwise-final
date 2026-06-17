@@ -3,432 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SpendWise - Glassmorphism IPBL Presentation</title>
+<title>SpendWise — IPBL Final Presentation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#071922;
-  --deep:#0a2a2f;
-  --panel:rgba(255,255,255,.12);
-  --panel-strong:rgba(255,255,255,.18);
-  --line:rgba(255,255,255,.22);
-  --line-soft:rgba(255,255,255,.12);
-  --white:#fff;
-  --ice:#eafbF6;
-  --muted:#b5c9c2;
-  --emerald:#00b985;
-  --mint:#9ef7d0;
-  --cyan:#69d7ff;
-  --gold:#f5c75b;
-  --orange:#ff9f43;
-  --old-blue:#1a3a5c;
-  --old-muted:#5a6b7e;
-  --shadow:0 30px 90px rgba(0,0,0,.28);
-  --ease:cubic-bezier(.22,1,.36,1);
+  --navy:#1a3a5c;--ink:#0f1f35;--muted:#5a6b7e;--line:#d6dee8;
+  --soft:#eef3f9;--bg:#f4f7fb;--accent:#1a3a5c;--teal:#0d7a6e;
+  --shadow:0 24px 60px rgba(15,31,53,.12);
 }
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy);color:var(--white)}
-body{font-family:Inter,system-ui,sans-serif}
-button{font:inherit}
-.deck{position:relative;width:100vw;height:100vh;overflow:hidden;background:var(--navy)}
-.slide{
-  position:absolute;inset:0;width:100%;height:100%;
-  display:none;overflow:hidden;padding:74px 64px 54px;
-  background:
-    radial-gradient(circle at 78% 13%,rgba(0,185,133,.28),transparent 19%),
-    radial-gradient(circle at 16% 86%,rgba(105,215,255,.20),transparent 20%),
-    linear-gradient(135deg,var(--navy) 0%,var(--deep) 50%,#123f3c 100%);
-}
-.slide.active{display:block;animation:slideIn .55s var(--ease) both}
-@keyframes slideIn{from{opacity:0;transform:translateY(16px) scale(.992)}to{opacity:1;transform:none}}
-.slide::before{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.23;
-  background:
-    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size:54px 54px;
-}
-.slide::after{
-  content:"₹";position:absolute;right:86px;top:110px;font-size:128px;font-weight:900;color:rgba(255,255,255,.07);
-}
-.slide>*{position:relative;z-index:1}
-.title-slide{
-  background:#fff!important;color:#102333;padding:16px 64px 58px;
-}
-.title-slide::before,.title-slide::after{display:none}
-.college-header{width:100%;height:158px;object-fit:contain;object-position:center top;display:block;background:#fff}
-.old-rule{height:2px;background:var(--old-blue);margin:0 0 28px}
-.old-kicker{text-align:center;font-size:12px;letter-spacing:.12em;font-weight:800;color:var(--old-blue);margin-top:6px}
-.old-title{text-align:center;font-size:56px;line-height:1.05;color:var(--old-blue);font-weight:900;margin:22px 0 2px}
-.old-subtitle{text-align:center;font-family:"Playfair Display",Georgia,serif;font-size:18px;font-style:italic;color:var(--old-muted)}
-.old-divider{height:1px;background:#e0e6ed;margin:34px 26px 28px}
-.old-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1060px;margin:0 auto}
-.old-left{border-right:1px solid #e0e6ed;padding-right:72px}
-.old-right{padding-left:72px}
-.old-label{font-size:11px;letter-spacing:.16em;font-weight:900;color:#8aa4be;text-transform:uppercase;margin-bottom:24px}
-.member-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 38px}
-.member b{display:block;color:var(--old-blue);font-size:16px;margin-bottom:3px}
-.member span{color:var(--old-muted);font-size:12px}
-.guide-name{font-size:24px;font-weight:800;color:var(--old-blue);margin-bottom:22px}
-.guide-copy{font-size:16px;line-height:1.45;color:var(--old-muted)}
-.chrome{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line-soft);padding-bottom:18px;margin-bottom:20px}
-.brand{font-size:11px;letter-spacing:.18em;font-weight:900;color:var(--mint)}
-.folio{font-size:12px;color:var(--muted);font-weight:800}
-.section-label{font-size:11px;letter-spacing:.16em;font-weight:900;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
-h1,h2,h3,p{margin:0}
-h1{font-size:45px;line-height:1.05;letter-spacing:-.03em;font-weight:900;max-width:760px}
-.subtitle{font-size:17px;line-height:1.55;color:var(--ice);max-width:720px;margin-top:14px}
-.glass{
-  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.08));
-  border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-}
-.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;margin-top:48px}
-.panel{padding:30px}
-.bullets{display:grid;gap:24px}
-.bullet{display:grid;grid-template-columns:13px 1fr;gap:18px;align-items:start}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--emerald);margin-top:8px;box-shadow:0 0 18px var(--emerald)}
-.dot.gold{background:var(--gold);box-shadow:0 0 18px rgba(245,199,91,.65)}
-.bullet b{display:block;font-size:18px;margin-bottom:6px;color:#fff}
-.bullet span{display:block;font-size:13.5px;line-height:1.42;color:var(--muted)}
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:54px}
-.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:52px}
-.card{padding:28px 24px;min-height:155px;border-left:4px solid var(--emerald)}
-.card.cyan{border-left-color:var(--cyan)}.card.gold{border-left-color:var(--gold)}.card.orange{border-left-color:var(--orange)}
-.card h3{font-size:20px;margin-bottom:10px}
-.card p{font-size:14px;line-height:1.55;color:var(--ice)}
-.need-box{position:absolute;right:120px;top:310px;width:255px;height:220px;display:grid;place-items:center;text-align:center;padding:28px}
-.need-box b{font-size:26px;color:var(--gold);display:block;margin-bottom:14px}
-.need-box span{font-size:16px;line-height:1.45;color:#fff}
-.chips{position:absolute;right:128px;top:324px;display:grid;gap:14px}
-.chip{width:152px;padding:11px 12px;border-radius:8px;text-align:center;font-size:13px;font-weight:900;background:rgba(0,185,133,.16);border:1px solid rgba(0,185,133,.38)}
-.chip:nth-child(2){background:rgba(105,215,255,.14);border-color:rgba(105,215,255,.38)}
-.chip:nth-child(3){background:rgba(245,199,91,.14);border-color:rgba(245,199,91,.38)}
-.chip:nth-child(4){background:rgba(255,159,67,.14);border-color:rgba(255,159,67,.38)}
-.table-card{margin-top:42px;padding:30px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{color:var(--gold);font-size:13px;text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
-td{padding:14px;border-bottom:1px solid var(--line-soft);color:var(--ice)}
-td:first-child{font-weight:800;color:#fff}
-.bars{position:absolute;right:112px;bottom:92px;width:300px;height:160px;display:flex;align-items:end;gap:16px;opacity:.55}
-.bars i{display:block;width:20px;background:linear-gradient(180deg,var(--emerald),rgba(0,185,133,.18));border-radius:4px 4px 0 0}
-.diagram{display:flex;align-items:center;gap:14px;margin-top:78px}
-.flow-box{width:176px;height:95px;display:grid;place-items:center;text-align:center;padding:14px;font-size:15px;font-weight:900}
-.arrow{font-size:30px;color:var(--gold)}
-.tech-line{text-align:center;margin-top:48px;color:var(--mint);font-size:17px;font-weight:700}
-.steps{display:flex;justify-content:space-between;align-items:start;margin-top:82px}
-.step{text-align:center;width:170px}
-.circle{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;background:var(--emerald);color:var(--navy);font-size:26px;font-weight:900}
-.step:nth-child(4n) .circle,.step:nth-child(2) .circle{background:var(--cyan)}
-.step b{font-size:15px}
-.tick{position:absolute;right:150px;top:350px;width:150px;height:150px;display:grid;place-items:center;font-size:86px;color:var(--emerald);font-weight:900}
-.donut{width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--emerald) 0 32%,var(--cyan) 32% 50%,var(--gold) 50% 75%,var(--orange) 75% 100%);margin:18px auto 0;position:relative}
-.donut::after{content:"";position:absolute;inset:32px;background:var(--deep);border-radius:50%}
-.thank{place-items:center;text-align:center}
-.slide.active.thank{display:grid}
-.thank h1{font-size:72px;text-align:center}
-.thank p{margin-top:12px;color:var(--mint);font-size:22px}
-.thank .mini{margin-top:48px;padding:18px 34px;font-weight:900;font-size:13px}
-.nav{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:12px;z-index:50}
-.nav button{width:42px;height:42px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.10);color:#fff;cursor:pointer;backdrop-filter:blur(12px);font-size:20px}
-.nav button:hover{background:rgba(255,255,255,.18)}
-.progress{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--emerald),var(--cyan));z-index:60;transition:width .35s var(--ease)}
-.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:grid;gap:9px;z-index:50}
-.dots button{width:9px;height:9px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;padding:0;cursor:pointer}
-.dots button.active{height:20px;background:var(--emerald);border-color:var(--emerald)}
-body[data-slide="1"] .dots,
-body[data-slide="1"] .nav,
-body[data-slide="1"] .progress{display:none}
-@media(max-width:980px){
-  html,body{overflow:auto;max-width:100vw}
-  .deck{height:auto;overflow:hidden;max-width:100vw}
-  .slide{position:relative;display:block;min-height:100vh;width:100vw;max-width:100vw;padding:58px 24px 82px;overflow-x:hidden}
-  .slide:not(.active){display:none}
-  .title-slide{padding:14px 24px 74px}
-  .college-header{height:112px}.old-title{font-size:40px}.old-grid{grid-template-columns:1fr;gap:26px}.old-left{border-right:0;padding-right:0}.old-right{padding-left:0}
-  h1{font-size:34px}.content-grid,.cards3,.cards4{grid-template-columns:1fr}
-  .content-grid,.cards3,.cards4,.panel,.glass,.card{width:100%;max-width:100%;min-width:0}
-  .card{min-height:0}
-  .card p,.subtitle,.bullet span{overflow-wrap:anywhere}
-  .need-box,.chips,.bars,.tick{position:relative;right:auto;top:auto;bottom:auto;margin:32px 0 0}
-  .diagram,.steps{flex-direction:column}.arrow{transform:rotate(90deg)}
-  .nav{bottom:14px}.dots{display:none}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{background:#fff;border-bottom:3px solid var(--navy)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0;font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.hero{background:#fff;padding:54px 0 60px;text-align:center;box-shadow:var(--shadow)}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--navy);border:1px solid var(--line);padding:7px 16px;border-radius:99px;margin-bottom:22px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(38px,6vw,68px);color:var(--navy);line-height:1.02;letter-spacing:-.02em}
+.sub{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(17px,2vw,24px);color:var(--muted);margin-top:14px}
+.dl{display:inline-flex;align-items:center;gap:12px;margin-top:34px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:16px 30px;border-radius:8px;box-shadow:0 14px 30px rgba(26,58,92,.28);transition:transform .18s ease}
+.dl:hover{transform:translateY(-2px)}
+.dl small{display:block;font-size:11px;font-weight:600;opacity:.8;letter-spacing:.04em}
+.alt{margin-top:16px;font-size:13px;color:var(--muted)}
+.alt a{color:var(--navy);font-weight:600}
+section{padding:48px 0}
+h2{font-family:"Playfair Display",serif;font-size:30px;color:var(--navy);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cell{background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);padding:14px 16px;font-size:14px;font-weight:600;color:var(--ink)}
+.cell span{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.1em}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px;box-shadow:var(--shadow)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:14px}
+.person b{color:var(--ink)}.person span{color:var(--muted);font-size:12px;font-weight:700}
+.meta{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.links a{flex:1;min-width:220px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px;text-decoration:none;color:var(--navy);font-weight:700;font-size:14px}
+.links a small{display:block;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+footer{background:var(--navy);color:#c8d8e8;text-align:center;padding:30px 0;font-size:13px}
+footer b{color:#fff}
 </style>
 </head>
 <body>
-<main class="deck" id="deck">
-  <section class="slide title-slide active">
-    <img class="college-header" src="assets/slide1_logo.png" alt="Don Bosco Institute of Technology header">
-    <div class="old-rule"></div>
-    <div class="old-kicker">INTERDISCIPLINARY PROJECT BASED LEARNING &nbsp; • &nbsp; B25PRJ28</div>
-    <h1 class="old-title">SpendWise</h1>
-    <p class="old-subtitle">Smart Personal Finance Management Platform</p>
-    <div class="old-divider"></div>
-    <div class="old-grid">
-      <div class="old-left">
-        <div class="old-label">Project Team Members</div>
-        <div class="member-grid">
-          <div class="member"><b>Lekhan H R</b><span>1DB25CS098</span></div>
-          <div class="member"><b>Kushaal Gopinath</b><span>1DB25CS089</span></div>
-          <div class="member"><b>Manish B</b><span>1DB25CS106</span></div>
-          <div class="member"><b>Mallikarjun</b><span>1DB25CS102</span></div>
-          <div class="member"><b>Naveen Kumar</b><span>1DB25CS114</span></div>
-          <div class="member"><b>Kushal V N</b><span>1DB25CS090</span></div>
-        </div>
+<header>
+  <div class="wrap bar">
+    <span>SpendWise &nbsp;·&nbsp; IPBL 2025–26</span>
+    <span>Finance · CSE · DBIT</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="tag">Interdisciplinary Project Based Learning · B25PRJ28</span>
+    <h1>SpendWise</h1>
+    <p class="sub">Smart Personal Finance Management Platform</p>
+    <a class="dl" href="outputs/SpendWise_IPBL_Template_Presentation.pptx" download>
+      ⬇ Download Presentation
+      <small>Template-matched PPTX · 17 slides</small>
+    </a>
+    <p class="alt">Also available: <a href="outputs/SpendWise_Glassmorphism_IPBL_Presentation.pptx" download>Glassmorphism finance deck (PPTX)</a></p>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <h2>Presentation Contents</h2>
+    <div class="grid">
+      <div class="cell"><span>01</span>Title</div>
+      <div class="cell"><span>02</span>Contents</div>
+      <div class="cell"><span>03</span>Introduction</div>
+      <div class="cell"><span>04</span>Problem Statement</div>
+      <div class="cell"><span>05</span>Objectives</div>
+      <div class="cell"><span>06</span>Literature Survey</div>
+      <div class="cell"><span>07</span>Proposed Solution</div>
+      <div class="cell"><span>08</span>System Architecture</div>
+      <div class="cell"><span>09</span>Methodology</div>
+      <div class="cell"><span>10</span>Implementation</div>
+      <div class="cell"><span>11</span>Testing &amp; Validation</div>
+      <div class="cell"><span>12</span>Results &amp; Analysis</div>
+      <div class="cell"><span>13</span>Social Impact &amp; Sustainability</div>
+      <div class="cell"><span>14</span>Innovation &amp; Interdisciplinary</div>
+      <div class="cell"><span>15</span>Future Scope</div>
+      <div class="cell"><span>16</span>Conclusion</div>
+      <div class="cell"><span>17</span>Thank You / Q&amp;A</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Project Team &amp; Guide</h2>
+    <div class="panel">
+      <div class="people">
+        <div class="person"><b>Lekhan H R</b> <span>1DB25CS098</span></div>
+        <div class="person"><b>Kushaal Gopinath</b> <span>1DB25CS089</span></div>
+        <div class="person"><b>Manish B</b> <span>1DB25CS106</span></div>
+        <div class="person"><b>Mallikarjun</b> <span>1DB25CS102</span></div>
+        <div class="person"><b>Naveen Kumar</b> <span>1DB25CS114</span></div>
+        <div class="person"><b>Kushal V N</b> <span>1DB25CS090</span></div>
       </div>
-      <div class="old-right">
-        <div class="old-label">Guided By</div>
-        <div class="guide-name">Prof. Komala D</div>
-        <div class="guide-copy">Associate Professor<br>Department of Computer Science and Engineering<br>Don Bosco Institute of Technology<br>Kumbalagodu, Bengaluru - 560074</div>
+      <div class="meta">
+        <b>Guide:</b> Prof. Komala D, Associate Professor &nbsp;·&nbsp;
+        Department of Computer Science &amp; Engineering<br>
+        Don Bosco Institute of Technology, Bengaluru – 560074 &nbsp;·&nbsp; Academic Year 2025–2026
+      </div>
+      <div class="links">
+        <a href="https://spendwisev2.vercel.app"><small>Live Application</small>spendwisev2.vercel.app</a>
+        <a href="https://github.com/lekhanpro/spendwisev2"><small>Source · MIT Licence</small>github.com/lekhanpro/spendwisev2</a>
       </div>
     </div>
   </section>
+</div>
 
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">02</div></div>
-    <div class="section-label">Content</div><h1>Content</h1>
-    <p class="subtitle">Following the final presentation template sequence with a finance glass theme.</p>
-    <div class="content-grid">
-      <div class="glass panel"><div class="bullets">
-        <div class="bullet"><i class="dot"></i><div><b>Introduction</b><span>Need, importance, and real-world context</span></div></div>
-        <div class="bullet"><i class="dot"></i><div><b>Problem Statement</b><span>What gap SpendWise solves</span></div></div>
-        <div class="bullet"><i class="dot"></i><div><b>Objectives</b><span>Three crisp project goals</span></div></div>
-        <div class="bullet"><i class="dot"></i><div><b>Literature Survey</b><span>Existing systems and gaps</span></div></div>
-      </div></div>
-      <div class="glass panel"><div class="bullets">
-        <div class="bullet"><i class="dot gold"></i><div><b>Proposed Solution</b><span>Approach, architecture, methodology</span></div></div>
-        <div class="bullet"><i class="dot gold"></i><div><b>Implementation</b><span>Modules and technologies</span></div></div>
-        <div class="bullet"><i class="dot gold"></i><div><b>Testing & Results</b><span>Validation and output</span></div></div>
-        <div class="bullet"><i class="dot gold"></i><div><b>Impact & Future</b><span>Innovation, scope, conclusion</span></div></div>
-      </div></div>
-    </div>
-    <div class="bars"><i style="height:42px"></i><i style="height:60px"></i><i style="height:78px"></i><i style="height:96px"></i><i style="height:116px"></i><i style="height:136px"></i><i style="height:154px"></i></div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">03</div></div>
-    <div class="section-label">Introduction</div><h1>Introduction</h1>
-    <p class="subtitle">A student-friendly platform for managing daily money decisions.</p>
-    <div class="cards3">
-      <div class="glass card"><h3>Track</h3><p>Record income and expenses with categories, notes, and dates.</p></div>
-      <div class="glass card cyan"><h3>Understand</h3><p>Use charts and summaries to identify spending habits.</p></div>
-      <div class="glass card gold"><h3>Improve</h3><p>Set budgets, goals, and learn finance concepts step by step.</p></div>
-    </div>
-    <div class="bars"><i style="height:54px"></i><i style="height:76px"></i><i style="height:96px"></i><i style="height:124px"></i><i style="height:150px"></i></div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">04</div></div>
-    <div class="section-label">Problem Statement</div><h1>Problem Statement</h1>
-    <p class="subtitle">Young users need one simple place to track and understand money.</p>
-    <div class="bullets" style="margin-top:52px;max-width:760px">
-      <div class="bullet"><i class="dot"></i><div><b>Scattered records</b><span>Expenses are spread across memory, notes, payment apps, and spreadsheets.</span></div></div>
-      <div class="bullet"><i class="dot"></i><div><b>Low financial awareness</b><span>Users rarely see clear category-wise spending or goal progress.</span></div></div>
-      <div class="bullet"><i class="dot"></i><div><b>Limited student-friendly tools</b><span>Many apps are paid, complex, or depend on bank linking.</span></div></div>
-    </div>
-    <div class="glass need-box"><div><b>Need</b><span>A free, simple and visual personal finance platform.</span></div></div>
-    <div class="bars"><i style="height:36px"></i><i style="height:54px"></i><i style="height:78px"></i><i style="height:102px"></i><i style="height:130px"></i></div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">05</div></div>
-    <div class="section-label">Objectives</div><h1>Objectives</h1>
-    <p class="subtitle">Same three objectives, short and direct.</p>
-    <div class="cards3">
-      <div class="glass card"><h3>01 Track Money</h3><p>Track income, expenses, budgets, and savings goals.</p></div>
-      <div class="glass card cyan"><h3>02 Use AI Insights</h3><p>Generate health scores, insights, and weekly summaries.</p></div>
-      <div class="glass card gold"><h3>03 Learn Finance</h3><p>Teach basic saving, budgeting, and investing concepts.</p></div>
-    </div>
-    <div class="bars"><i style="height:44px"></i><i style="height:62px"></i><i style="height:90px"></i><i style="height:118px"></i><i style="height:150px"></i></div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">06</div></div>
-    <div class="section-label">Literature Survey</div><h1>Literature Survey</h1>
-    <p class="subtitle">Existing solutions solve parts of the problem, but not the full student use case.</p>
-    <div class="glass table-card"><table>
-      <thead><tr><th>Existing Solution</th><th>Use</th><th>Gap Identified</th></tr></thead>
-      <tbody>
-        <tr><td>Manual notes</td><td>Simple records</td><td>No charts or insights</td></tr>
-        <tr><td>Spreadsheets</td><td>Custom calculations</td><td>Manual updates</td></tr>
-        <tr><td>Payment apps</td><td>Transaction history</td><td>Weak budgeting</td></tr>
-        <tr><td>Finance apps</td><td>Budget features</td><td>Often paid or complex</td></tr>
-      </tbody>
-    </table></div>
-    <div class="bars"><i style="height:52px"></i><i style="height:72px"></i><i style="height:94px"></i><i style="height:116px"></i><i style="height:138px"></i></div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">07</div></div>
-    <div class="section-label">Proposed Solution</div><h1>Proposed Solution</h1>
-    <p class="subtitle">SpendWise combines tracking, planning, analytics, AI, and financial learning.</p>
-    <div class="bullets" style="margin-top:52px;max-width:760px">
-      <div class="bullet"><i class="dot"></i><div><b>Unified dashboard</b><span>Balance, income, expenses, savings, and recent activity.</span></div></div>
-      <div class="bullet"><i class="dot"></i><div><b>Planning modules</b><span>Budgets, goals, bills, and reports in one workflow.</span></div></div>
-      <div class="bullet"><i class="dot"></i><div><b>Learning layer</b><span>AI assistant and investment learning for beginners.</span></div></div>
-    </div>
-    <div class="chips"><div class="chip">Free</div><div class="chip">No Bank Link</div><div class="chip">Student Friendly</div><div class="chip">AI Aware</div></div>
-    <div class="bars"><i style="height:42px"></i><i style="height:58px"></i><i style="height:82px"></i><i style="height:112px"></i><i style="height:142px"></i></div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">08</div></div>
-    <div class="section-label">System Architecture</div><h1>System Architecture</h1>
-    <p class="subtitle">High-level block diagram of the SpendWise system.</p>
-    <div class="diagram">
-      <div class="glass flow-box">User Interface</div><div class="arrow">→</div>
-      <div class="glass flow-box">Firebase Auth</div><div class="arrow">→</div>
-      <div class="glass flow-box">App Modules</div><div class="arrow">→</div>
-      <div class="glass flow-box">Realtime DB</div><div class="arrow">→</div>
-      <div class="glass flow-box">AI & Reports</div>
-    </div>
-    <div class="tech-line">React / React Native • Firebase • Recharts • Groq AI API • Vercel</div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">09</div></div>
-    <div class="section-label">Methodology / Working Principle</div><h1>Methodology / Working Principle</h1>
-    <p class="subtitle">Step-by-step working process from user input to financial insight.</p>
-    <div class="steps">
-      <div class="step"><div class="circle">1</div><b>Login</b></div><div class="arrow">→</div>
-      <div class="step"><div class="circle">2</div><b>Add Transaction</b></div><div class="arrow">→</div>
-      <div class="step"><div class="circle">3</div><b>Store Data</b></div><div class="arrow">→</div>
-      <div class="step"><div class="circle">4</div><b>Analyze</b></div><div class="arrow">→</div>
-      <div class="step"><div class="circle">5</div><b>Show Insights</b></div>
-    </div>
-    <div class="bars"><i style="height:52px"></i><i style="height:74px"></i><i style="height:96px"></i><i style="height:126px"></i><i style="height:154px"></i></div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">10</div></div>
-    <div class="section-label">Implementation</div><h1>Implementation</h1>
-    <p class="subtitle">Core modules were developed as connected features.</p>
-    <div class="cards4" style="grid-template-columns:repeat(2,1fr)">
-      <div class="glass card"><h3>Authentication</h3><p>Firebase login and secure user access.</p></div>
-      <div class="glass card cyan"><h3>Transactions</h3><p>Add, edit, delete, and categorize records.</p></div>
-      <div class="glass card gold"><h3>Budgets & Goals</h3><p>Monitor limits and savings progress.</p></div>
-      <div class="glass card orange"><h3>Reports & AI</h3><p>Charts, health score, and assistant guidance.</p></div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">11</div></div>
-    <div class="section-label">Testing & Validation</div><h1>Testing & Validation</h1>
-    <p class="subtitle">The prototype was checked against core user actions and project objectives.</p>
-    <div class="bullets" style="margin-top:52px;max-width:760px">
-      <div class="bullet"><i class="dot"></i><div><b>Functional testing</b><span>Login, transactions, budgets, goals, reports, and AI assistant.</span></div></div>
-      <div class="bullet"><i class="dot"></i><div><b>UI validation</b><span>Readable dashboard, responsive layout, and clear navigation.</span></div></div>
-      <div class="bullet"><i class="dot"></i><div><b>Objective validation</b><span>Confirmed tracking, AI insights, and learning modules.</span></div></div>
-    </div>
-    <div class="glass tick">✓</div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">12</div></div>
-    <div class="section-label">Results & Analysis</div><h1>Results & Analysis</h1>
-    <p class="subtitle">SpendWise produced a working finance-management prototype.</p>
-    <div class="cards4">
-      <div class="glass card"><h3>Dashboard</h3><p>Shows balance, income, expenses, and recent activity.</p></div>
-      <div class="glass card cyan"><h3>Planning</h3><p>Supports budgets and savings goals.</p></div>
-      <div class="glass card gold"><h3>Analytics</h3><p>Charts reveal category-wise spending.</p></div>
-      <div class="glass card orange"><h3>AI</h3><p>Assistant gives simple finance insights.</p></div>
-    </div>
-    <div class="donut"></div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">13</div></div>
-    <div class="section-label">Social Impact & Sustainability</div><h1>Social Impact & Sustainability</h1>
-    <p class="subtitle">SpendWise supports responsible financial habits for students.</p>
-    <div class="bullets" style="margin-top:52px;max-width:760px">
-      <div class="bullet"><i class="dot"></i><div><b>Student benefit</b><span>Promotes budgeting, saving, and informed spending.</span></div></div>
-      <div class="bullet"><i class="dot"></i><div><b>Cost effectiveness</b><span>Designed as a free and accessible academic prototype.</span></div></div>
-      <div class="bullet"><i class="dot"></i><div><b>Sustainability</b><span>Digital records reduce paper-based tracking and improve awareness.</span></div></div>
-    </div>
-    <div class="bars"><i style="height:45px"></i><i style="height:67px"></i><i style="height:88px"></i><i style="height:110px"></i><i style="height:132px"></i></div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">14</div></div>
-    <div class="section-label">Innovation & Interdisciplinary Contribution</div><h1>Innovation & Interdisciplinary Contribution</h1>
-    <p class="subtitle">The project combines technology, finance, analytics, and design.</p>
-    <div class="cards3">
-      <div class="glass card"><h3>Computer Science</h3><p>Frontend, database, authentication, deployment, and AI integration.</p></div>
-      <div class="glass card gold"><h3>Finance</h3><p>Budgeting, saving goals, spending behavior, and investment basics.</p></div>
-      <div class="glass card cyan"><h3>Design</h3><p>Clear dashboard, visual charts, and beginner-friendly user experience.</p></div>
-    </div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">15</div></div>
-    <div class="section-label">Future Scope</div><h1>Future Scope</h1>
-    <p class="subtitle">Enhancements possible beyond the current academic prototype.</p>
-    <div class="bullets" style="margin-top:52px;max-width:780px">
-      <div class="bullet"><i class="dot"></i><div><b>Automation</b><span>Bank statement import and automatic transaction categorization.</span></div></div>
-      <div class="bullet"><i class="dot"></i><div><b>Intelligence</b><span>Expense prediction, smarter reminders, and deeper recommendations.</span></div></div>
-      <div class="bullet"><i class="dot"></i><div><b>Output</b><span>Export financial reports as PDF or Excel.</span></div></div>
-    </div>
-    <div class="bars"><i style="height:44px"></i><i style="height:62px"></i><i style="height:88px"></i><i style="height:112px"></i><i style="height:140px"></i></div>
-  </section>
-
-  <section class="slide">
-    <div class="chrome"><div class="brand">SPENDWISE</div><div class="folio">16</div></div>
-    <div class="section-label">Conclusion</div><h1>Conclusion</h1>
-    <p class="subtitle">SpendWise demonstrates a practical finance platform for students.</p>
-    <div class="bullets" style="margin-top:52px;max-width:820px">
-      <div class="bullet"><i class="dot"></i><div><b>Project summary</b><span>A working prototype for tracking, planning, reports, AI guidance, and learning.</span></div></div>
-      <div class="bullet"><i class="dot"></i><div><b>Key learnings</b><span>Frontend, database, authentication, charts, AI API use, and deployment workflow.</span></div></div>
-      <div class="bullet"><i class="dot"></i><div><b>Final outcome</b><span>All three objectives were achieved in a student-friendly system.</span></div></div>
-    </div>
-    <div class="bars"><i style="height:54px"></i><i style="height:78px"></i><i style="height:98px"></i><i style="height:122px"></i><i style="height:148px"></i></div>
-  </section>
-
-  <section class="slide thank">
-    <div><h1>Thank You</h1><p>We welcome your questions</p><div class="glass mini">SpendWise • Smart Personal Finance</div></div>
-    <div class="bars"><i style="height:54px"></i><i style="height:78px"></i><i style="height:98px"></i><i style="height:122px"></i><i style="height:148px"></i></div>
-  </section>
-</main>
-<div class="dots" id="dots"></div>
-<nav class="nav"><button id="prev" aria-label="Previous slide">‹</button><button id="next" aria-label="Next slide">›</button></nav>
-<div class="progress" id="progress"></div>
-<script>
-const slides=[...document.querySelectorAll('.slide')];
-const dots=document.getElementById('dots');
-const progress=document.getElementById('progress');
-const prev=document.getElementById('prev');
-const next=document.getElementById('next');
-let current=0;
-slides.forEach((_,i)=>{
-  const b=document.createElement('button');
-  b.setAttribute('aria-label',`Go to slide ${i+1}`);
-  b.addEventListener('click',()=>show(i));
-  dots.appendChild(b);
-});
-function show(index){
-  if(index<0||index>=slides.length) return;
-  slides[current].classList.remove('active');
-  current=index;
-  slides[current].classList.add('active');
-  [...dots.children].forEach((d,i)=>d.classList.toggle('active',i===current));
-  progress.style.width=`${((current+1)/slides.length)*100}%`;
-  prev.disabled=current===0;
-  next.disabled=current===slides.length-1;
-  document.body.dataset.slide=String(current+1);
-  history.replaceState(null,'',`?slide=${current+1}`);
-}
-prev.addEventListener('click',()=>show(current-1));
-next.addEventListener('click',()=>show(current+1));
-document.addEventListener('keydown',event=>{
-  if(['ArrowRight','PageDown',' '].includes(event.key)){event.preventDefault();show(current+1)}
-  if(['ArrowLeft','PageUp'].includes(event.key)){event.preventDefault();show(current-1)}
-});
-let rawSlide=new URLSearchParams(location.search).get('slide') || "1";
-let start=(parseInt(rawSlide,10) || 1)-1;
-if(!(start>=0&&start<slides.length)) start=0;
-show(start);
-</script>
+<footer>
+  <div class="wrap">
+    <b>SpendWise</b> — AI-powered, free and open-source personal finance management.<br>
+    IPBL · B25PRJ28 · Don Bosco Institute of Technology · 2025–2026
+  </div>
+</footer>
 </body>
 </html>

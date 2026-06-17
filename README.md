@@ -1,29 +1,40 @@
-# SpendWise Final IPBL Web Deck
+# SpendWise — IPBL Final Presentation
 
-This repository contains the template-matched SpendWise presentation webpage for GitHub Pages.
+This repository hosts the **SpendWise** Interdisciplinary Project Based Learning (IPBL)
+presentation and its GitHub Pages landing page.
 
-The page is built as a static `index.html` deck matching the provided academic PPTX template style: white slides, centered headings, simple bullets, and clean academic typography.
+## 🌐 Live Page
+https://lekhanpro.github.io/Spendwise-final/
 
-## PowerPoint Deck
+## 📊 PowerPoint Deck (template-matched)
 
-The redesigned glassmorphism finance PPTX is available at:
-
-```text
-outputs/SpendWise_Glassmorphism_IPBL_Presentation.pptx
-```
-
-It uses the uploaded template's content sequence, keeps the old first-page style, and applies a premium finance glass theme to the remaining slides.
-
-## Run Locally
-
-```powershell
-python -m http.server 8094 --bind 127.0.0.1
-```
-
-Open:
+The primary deck is built from the official IDPBL template — the template's theme, fonts,
+layout and background are preserved exactly, and only the SpendWise content is filled in:
 
 ```text
-http://127.0.0.1:8094/
+outputs/SpendWise_IPBL_Template_Presentation.pptx
 ```
 
-Use the arrow keys, Page Up/Page Down, Space, or click left/right to navigate.
+17 slides: Title · Contents · Introduction · Problem Statement · Objectives · Literature Survey ·
+Proposed Solution · System Architecture · Methodology · Implementation · Testing & Validation ·
+Results & Analysis · Social Impact & Sustainability · Innovation & Interdisciplinary Contribution ·
+Future Scope · Conclusion · Thank You / Q&A.
+
+An alternate glassmorphism finance deck is also kept at
+`outputs/SpendWise_Glassmorphism_IPBL_Presentation.pptx`.
+
+## 👥 Team
+| Name | USN |
+|------|-----|
+| Lekhan H R | 1DB25CS098 |
+| Kushaal Gopinath | 1DB25CS089 |
+| Manish B | 1DB25CS106 |
+| Mallikarjun | 1DB25CS102 |
+| Naveen Kumar | 1DB25CS114 |
+| Kushal V N | 1DB25CS090 |
+
+**Guide:** Prof. Komala D — Dept. of Computer Science & Engineering
+
+## 🔗 Links
+- App: [spendwisev2.vercel.app](https://spendwisev2.vercel.app)
+- Source: [github.com/lekhanpro/spendwisev2](https://github.com/lekhanpro/spendwisev2)
