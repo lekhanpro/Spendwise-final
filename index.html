@@ -844,36 +844,63 @@ els.forEach((_,i)=>{
   const b=document.createElement('button');
   const h=els[i].querySelector('h1,h2'),name='Slide '+(i+1)+': '+h.textContent.trim();
   els[i].setAttribute('role','group');els[i].setAttribute('aria-label',name);
-  b.type='button';b.ariaLabel='Slide '+(i+1);
-  b.onclick=()=>go(i);dotsEl.appendChild(b);
+  b.type='button';b.setAttribute('aria-label',name);
+  b.onclick=e=>{unfocus(e);go(i);};dotsEl.appendChild(b);
 });
 let cur=0,locked=false;
+// after a mouse click, give the keyboard back to the deck so Space still advances
+function unfocus(e){if(e.detail)e.currentTarget.blur();}
 function upd(){
   curEl.textContent=roman[cur]||String(cur+1);
   prevBtn.disabled=cur===0;nextBtn.disabled=cur===total-1;
-  [...dotsEl.children].forEach((d,i)=>d.classList.toggle('active',i===cur));
+  [...dotsEl.children].forEach((d,i)=>{
+    d.classList.toggle('active',i===cur);
+    if(i===cur)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');
+  });
 }
 function sweep(){band.classList.remove('run');void band.offsetWidth;band.classList.add('run');}
 function go(i){
   if(locked||i===cur||i<0||i>=total)return;
   locked=true;sweep();
   els[cur].classList.remove('active');els[cur].classList.add('exit');
-  els[i].classList.add('active');
-  cur=i;upd();
+  els[i].scrollTop=0;els[i].classList.add('active');
+  cur=i;upd();$('live').textContent=els[i].getAttribute('aria-label');
   setTimeout(()=>{els.forEach(e=>e.classList.remove('exit'));locked=false;},580);
 }
-prevBtn.onclick=()=>go(cur-1);
-nextBtn.onclick=()=>go(cur+1);
+prevBtn.onclick=e=>{unfocus(e);go(cur-1);};
+nextBtn.onclick=e=>{unfocus(e);go(cur+1);};
+// on small screens a slide can be taller than the window: scroll it before changing slide
+function canScroll(dir){
+  const s=els[cur];
+  return dir>0?s.scrollTop+s.clientHeight<s.scrollHeight-2:s.scrollTop>2;
+}
+function page(dir){
+  if(canScroll(dir))els[cur].scrollBy({top:dir*els[cur].clientHeight*.75});
+  else go(cur+dir);
+}
 window.addEventListener('keydown',e=>{
-  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}
-  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
+  if(e.altKey||e.ctrlKey||e.metaKey)return; // leave browser shortcuts alone
+  const k=e.key;
+  if(k===' '&&e.target.closest('button,a'))return;
+  if(k==='ArrowRight'||k==='ArrowLeft'){
+    const box=e.target.closest('.hscroll');
+    if(box&&box.scrollWidth>box.clientWidth)return;
+    e.preventDefault();go(cur+(k==='ArrowRight'?1:-1));
+  }else if(k==='PageDown'||k===' '&&!e.shiftKey){e.preventDefault();page(1);}
+  else if(k==='PageUp'||k===' '){e.preventDefault();page(-1);}
+  else if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();els[cur].scrollBy({top:k==='ArrowDown'?60:-60});}
 });
-let wl=false;
+let wl=false,lastScroll=0;
 window.addEventListener('wheel',e=>{
+  if(e.ctrlKey||!e.deltaY)return;
+  const dir=e.deltaY>0?1:-1,now=Date.now();
+  // the gesture that reaches the end of a tall slide must finish before the next one changes slide
+  if(canScroll(dir)||now-lastScroll<250){lastScroll=now;return;}
   if(wl||Math.abs(e.deltaY)<30)return;
-  wl=true;go(cur+(e.deltaY>0?1:-1));
+  wl=true;go(cur+dir);
   setTimeout(()=>wl=false,720);
 },{passive:true});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)$('bg').pauseAnimations();
 upd();
 </script>
 </body>
