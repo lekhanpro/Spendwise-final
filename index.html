@@ -4,6 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>SpendWise — IPBL Presentation</title>
+<meta name="description" content="SpendWise, a smart personal finance management platform. Interdisciplinary Project Based Learning presentation, 2025–26."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet"/>
@@ -22,7 +23,7 @@
   --teal:#0a6b5e;
   --white:#0f1f35;
   --muted:#5a6b7e;
-  --muted2:#7a8fa6;
+  --muted2:#5b6d82;
   --border:rgba(26,58,92,.18);
   --border2:rgba(26,58,92,.12);
   --glass:rgba(245,248,251,.82);
@@ -47,19 +48,20 @@ body::before{
 
 /* ── topbar ── */
 .topbar{position:fixed;top:22px;left:72px;right:72px;display:flex;justify-content:space-between;z-index:30;pointer-events:none;}
-.brand{font-size:11px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:#6b82a0;display:flex;align-items:center;gap:8px;}
+.brand{font-size:11px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:#52667f;display:flex;align-items:center;gap:8px;}
 .brand::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;}
-.count{font-size:11px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:#6b82a0;}
+.count{font-size:11px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:#52667f;}
 .count span{color:var(--blue);}
 
 /* ── stage ── */
-.stage{position:relative;width:100vw;height:100vh;overflow:hidden;}
+.stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;}
 
 /* ── slide base ── */
 .slide{
   position:absolute;inset:0;
   padding:clamp(84px,8.5vh,110px) clamp(52px,5.5vw,88px) clamp(72px,7.5vh,94px);
-  display:grid;align-content:center;gap:20px;
+  display:grid;align-content:center;align-content:safe center;grid-auto-rows:max-content;gap:20px;
+  overflow-x:hidden;overflow-y:auto;
   opacity:0;visibility:hidden;
   transform:translateY(20px) scale(.994);
   transition:opacity 480ms var(--ease),transform 580ms var(--ease),visibility 0s linear 580ms;
@@ -128,7 +130,7 @@ h4{font-size:14px;color:var(--white);}
   background:rgba(26,58,92,.06);
   display:flex;flex-direction:column;gap:9px;
 }
-ul.info{list-style:none;padding-left:0;margin:0;}
+ul.info{list-style:none;padding-left:16px;margin:0;}
 .info li{display:flex;gap:9px;font-size:13.5px;font-weight:500;color:#3a4f66;}
 .info li::before{content:"";width:5px;height:5px;margin-top:8px;border-radius:50%;background:var(--blue);flex-shrink:0;}
 
@@ -189,46 +191,82 @@ ul.info{list-style:none;padding-left:0;margin:0;}
 /* ── nav ── */
 .nav{
   position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
-  display:flex;align-items:center;gap:14px;padding:11px 22px;
+  display:flex;align-items:center;gap:14px;padding:7px 22px;
   background:rgba(245,248,251,.94);border:1px solid rgba(26,58,92,.18);
   backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(15,31,53,.12);
   z-index:30;
 }
-.nav::after{content:"FINANCE EDITION";color:#6b82a0;font-size:10px;font-weight:700;letter-spacing:.32em;padding-left:16px;border-left:1px solid rgba(26,58,92,.15);}
-.nav button{border:0;width:24px;height:24px;background:transparent;color:#6b82a0;font-size:19px;cursor:pointer;line-height:1;transition:color 150ms ease,transform 150ms ease;}
+.nav::after{content:"FINANCE EDITION";color:#52667f;font-size:10px;font-weight:700;letter-spacing:.32em;padding-left:16px;border-left:1px solid rgba(26,58,92,.15);}
+.nav button{border:0;width:32px;height:32px;background:transparent;color:#52667f;font-size:19px;cursor:pointer;line-height:1;transition:color 150ms ease,transform 150ms ease;}
 .nav button:hover{color:var(--blue);transform:translateY(-1px);}
 .nav button:disabled{opacity:.25;cursor:not-allowed;transform:none;}
 
 /* ── dots ── */
 .dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:30;}
-.dots button{width:8px;height:8px;padding:0;border:1px solid rgba(26,58,92,.3);background:transparent;border-radius:50%;cursor:pointer;transition:all 200ms ease;}
+.dots button{position:relative;width:8px;height:8px;padding:0;border:1px solid rgba(26,58,92,.3);background:transparent;border-radius:50%;cursor:pointer;transition:all 200ms ease;}
 .dots button.active{width:12px;height:12px;background:var(--blue);border-color:var(--blue);box-shadow:0 0 8px var(--glow);}
+.dots button::after{content:"";position:absolute;inset:-6px -10px;} /* larger click area */
+
+/* ── accessibility ── */
+button:focus-visible,a:focus-visible,.hscroll:focus-visible{outline:2px solid var(--blue-d);outline-offset:3px;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.slide a{color:inherit;text-underline-offset:3px;}
 
 /* ── sweep band ── */
 .band{position:fixed;inset:0;z-index:20;pointer-events:none;transform:translateX(-105%);background:linear-gradient(90deg,transparent,rgba(26,58,92,.06),rgba(200,212,224,.22),rgba(26,58,92,.04),transparent);}
 .band.run{animation:sweep 580ms var(--ease);}
 @keyframes sweep{0%{transform:translateX(-105%);}52%{transform:translateX(0);}100%{transform:translateX(105%);}}
 
+/* ── diagrams, wide tables, app screenshots, closing slide ── */
+.hscroll{min-width:0;width:100%;}
+.arch{width:100%;height:auto;display:block;max-height:max(380px,calc(100vh - 330px));}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+.shot{aspect-ratio:4/5;} /* wide enough to show the whole centre column of the app */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.credits{display:grid;grid-template-columns:1fr auto;gap:32px;}
+.title-cols{flex:1 0 auto;display:grid;grid-template-columns:1fr 1fr;}
+.title-cols>div:first-child{border-right:1px solid #e0e6ed;}
 /* ── title slide: hide pseudo-elements and background overlay ── */
 .title-s::before,.title-s::after{display:none!important;}
 /* ── responsive ── */
-@media(max-width:1120px){.grid4,.steps{grid-template-columns:repeat(2,1fr);}.slide{overflow-y:auto;align-content:start;}}
+@media(max-width:1120px){.grid4,.steps{grid-template-columns:repeat(2,1fr);}.slide{align-content:start;}}
+/* slides that may scroll: keep content readable behind the top bar, drop the fixed-height frame */
+@media(max-width:1120px),(max-height:680px){
+  .topbar{top:0;left:0;right:0;padding:12px clamp(14px,5.5vw,72px);background:rgba(240,244,248,.95);}
+  .slide::after{display:none;}
+}
 @media(max-width:760px){
-  .topbar{top:10px;left:10px;right:10px;}
-  .slide{padding:72px 14px 86px;}
-  .grid2,.grid3,.grid4,.steps{grid-template-columns:1fr;}
+  .brand,.count{font-size:10px;letter-spacing:.08em;white-space:nowrap;}
+  .edition{display:none;}
+  .slide{padding:58px 14px 92px;}
+  .grid2,.grid3,.grid4,.steps,.pair,.credits,.title-cols{grid-template-columns:minmax(0,1fr);}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .credits>div{text-align:center!important;}
+  .title-cols{align-content:start;}
+  .title-cols>div:first-child{border-right:0;border-bottom:1px solid #e0e6ed;}
+  .hscroll{overflow-x:auto;padding-bottom:8px;}
+  .hscroll>svg{width:820px;max-height:none;}
+  .hscroll>.tbl{min-width:600px;}
   .mrow{grid-template-columns:1fr;}.mrow.head{display:none;}
+  .dots{display:none;}
+  .nav{bottom:14px;padding:2px 14px;}
+  .nav::after{display:none;}
+  .nav button{width:44px;height:44px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .slide,.slide.active,.fade{transition:none;transform:none;}
+  .band{display:none;}
 }
 </style>
 </head>
 <body>
 <!-- topbar -->
 <div class="topbar">
-  <div class="brand">SpendWise &nbsp;·&nbsp; IPBL 2025–26 &nbsp;·&nbsp; Finance Edition</div>
+  <div class="brand">SpendWise &nbsp;·&nbsp; IPBL 2025–26<span class="edition"> &nbsp;·&nbsp; Finance Edition</span></div>
   <div class="count">Folio &nbsp;<span id="cur">I</span>&nbsp;/&nbsp;<span id="tot">XVIII</span></div>
 </div>
 <!-- animated finance SVG background -->
-<svg style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.04;" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+<svg id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.04;" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
 <g fill="none">
   <rect x="40" y="700" width="16" height="80" fill="#1a3a5c" rx="2"><animate attributeName="height" values="80;110;80" dur="4s" repeatCount="indefinite"/><animate attributeName="y" values="700;670;700" dur="4s" repeatCount="indefinite"/></rect>
   <rect x="66" y="720" width="16" height="60" fill="#1a3a5c" rx="2"><animate attributeName="height" values="60;90;60" dur="3.5s" repeatCount="indefinite"/><animate attributeName="y" values="720;690;720" dur="3.5s" repeatCount="indefinite"/></rect>
@@ -247,10 +285,11 @@ ul.info{list-style:none;padding-left:0;margin:0;}
   <line x1="720" y1="0" x2="720" y2="900" stroke="#1a3a5c" stroke-width=".5" opacity=".12" stroke-dasharray="6,14"/>
 </g>
 </svg>
-<main class="stage" id="stage"></main>
-<div class="band" id="band"></div>
+<main class="stage" id="stage"><noscript>This presentation needs JavaScript. You can download the <a href="outputs/SpendWise_IPBL_Template_Presentation.pptx">PowerPoint version</a> instead.</noscript></main>
+<div class="sr" id="live" aria-live="polite"></div>
+<div class="band" id="band" aria-hidden="true"></div>
 <div class="dots" id="dots"></div>
-<nav class="nav"><button id="prev">&#8249;</button><button id="next">&#8250;</button></nav>
+<nav class="nav" aria-label="Slides"><button type="button" id="prev" aria-label="Previous slide">&#8249;</button><button type="button" id="next" aria-label="Next slide">&#8250;</button></nav>
 <script>
 const $=id=>document.getElementById(id);
 const H=String.raw;
@@ -259,10 +298,10 @@ const slides=[
 
 
 // ── 1. TITLE ──────────────────────────────────────────────────────────────
-H`<section class="slide title-s active" style="background:#fff;padding:0;padding-top:clamp(40px,4.5vh,56px);padding-bottom:clamp(52px,5.5vh,66px);display:flex;flex-direction:column;overflow:hidden;">
+H`<section class="slide title-s active" style="background:#fff;padding:0;padding-top:clamp(40px,4.5vh,56px);padding-bottom:clamp(52px,5.5vh,66px);display:flex;flex-direction:column;">
   <!-- college header -->
   <div style="flex:0 0 auto;border-bottom:2px solid #1a3a5c;overflow:hidden;">
-    <img src="assets/slide1_logo.png" alt="DBIT" style="width:100%;display:block;max-height:22vh;object-fit:contain;object-position:center;background:#fff;"
+    <img src="assets/slide1_logo.png" alt="Don Bosco Institute of Technology, Bengaluru — Department of Computer Science &amp; Engineering" style="width:100%;display:block;max-height:22vh;object-fit:contain;object-position:center;background:#fff;"
       onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
     <div style="display:none;padding:10px;text-align:center;font-size:11px;font-weight:700;color:#1a3a5c;">
       Wayanamac Education Trust® &nbsp;|&nbsp; DON BOSCO INSTITUTE OF TECHNOLOGY, Bengaluru<br>
@@ -276,15 +315,15 @@ H`<section class="slide title-s active" style="background:#fff;padding:0;padding
     <p style="font-size:clamp(12px,1.25vw,16px);color:#5a6b7e;margin:4px 0 0;font-style:italic;font-family:'Playfair Display',serif;">Smart Personal Finance Management Platform</p>
   </div>
   <!-- team + guide -->
-  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;">
-    <div style="padding:clamp(8px,1.8vh,20px) clamp(18px,2.8vw,44px);border-right:1px solid #e0e6ed;display:flex;flex-direction:column;justify-content:center;">
-      <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:10px;">Project Team Members</div>
+  <div class="title-cols">
+    <div style="padding:clamp(8px,1.8vh,20px) clamp(18px,2.8vw,44px);display:flex;flex-direction:column;justify-content:center;">
+      <div style="font-size:10px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Project Team Members</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;">
-        ${[['Lekhan H R','1DB25CS098'],['Kushaal Gopinath','1DB25CS089'],['Manish B','1DB25CS106'],['Mallikarjun','1DB25CS102'],['Naveen Kumar','1DB25CS114'],['Kushal V N','1DB25CS090']].map(([n,u])=>`<div><div style="font-size:clamp(12px,1.1vw,15px);font-weight:700;color:#1a3a5c;">${n}</div><div style="font-size:10px;color:#8aa4be;font-weight:700;">${u}</div></div>`).join('')}
+        ${[['Lekhan H R','1DB25CS098'],['Kushaal Gopinath','1DB25CS089'],['Manish B','1DB25CS106'],['Mallikarjun','1DB25CS102'],['Naveen Kumar','1DB25CS114'],['Kushal V N','1DB25CS090']].map(([n,u])=>`<div><div style="font-size:clamp(12px,1.1vw,15px);font-weight:700;color:#1a3a5c;">${n}</div><div style="font-size:10px;color:var(--muted);font-weight:700;">${u}</div></div>`).join('')}
       </div>
     </div>
     <div style="padding:clamp(8px,1.8vh,20px) clamp(18px,2.8vw,44px);display:flex;flex-direction:column;justify-content:center;">
-      <div style="font-size:8px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8aa4be;margin-bottom:10px;">Guided By</div>
+      <div style="font-size:10px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Guided By</div>
       <div style="font-size:clamp(15px,1.6vw,21px);font-weight:700;color:#1a3a5c;">Prof. Komala D</div>
       <div style="font-size:clamp(11px,1.05vw,14px);color:#5a6b7e;margin-top:6px;line-height:1.75;">
         Associate Professor<br>
@@ -313,7 +352,7 @@ H`<section class="slide">
   <p class="lead fade d3">SpendWise is a smart personal finance management platform — helping users track income &amp; expenses, view spending patterns, set budgets, reach savings goals, and receive AI-powered financial guidance, all from one unified interface.</p>
   <div class="grid4 fade d4">
     <div class="card stat" style="border-top:2px solid var(--blue);"><div class="num" style="font-size:32px;">Track</div><b>Money</b><p>Record income and expenses instantly with categories and notes.</p></div>
-    <div class="card stat" style="border-top:2px solid var(--indigo);"><div class="num" style="font-size:32px;color:#a78bfa;">Analyse</div><b>Spending</b><p>Understand patterns with visual pie and bar charts.</p></div>
+    <div class="card stat" style="border-top:2px solid var(--indigo);"><div class="num" style="font-size:32px;color:var(--violet);">Analyse</div><b>Spending</b><p>Understand patterns with visual pie and bar charts.</p></div>
     <div class="card stat" style="border-top:2px solid var(--cyan);"><div class="num" style="font-size:32px;color:var(--cyan);">Plan</div><b>Budgets</b><p>Set and monitor category-wise spending limits in real time.</p></div>
     <div class="card stat" style="border-top:2px solid var(--teal);"><div class="num" style="font-size:32px;color:var(--teal);">Save</div><b>Goals</b><p>Create savings targets with deadlines and track progress.</p></div>
   </div>
@@ -376,7 +415,7 @@ H`<section class="slide">
   <span class="kicker fade d1">Slide 06</span>
   <h2 class="fade d2">Literature Survey</h2>
   <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;" class="fade d3">Existing Solutions &amp; Limitations</div>
-  <table class="tbl fade d3">
+  <div class="hscroll fade d3"><table class="tbl">
     <thead><tr><th style="width:21%;">Work / Source</th><th style="width:23%;">Focus Area</th><th style="width:25%;">Key Finding</th><th>Limitation</th></tr></thead>
     <tbody>
       <tr><td><strong style="color:var(--white);">Garg &amp; Singh, 2020</strong> [5]</td><td>Mobile PFM apps — systematic review</td><td>Help users record transactions &amp; view summaries</td><td>Feature-heavy; not beginner-friendly</td></tr>
@@ -386,7 +425,7 @@ H`<section class="slide">
       <tr><td><strong style="color:var(--white);">Madaminov et al., 2023</strong> [13]</td><td>Firebase in modern mobile apps</td><td>Sub-100ms writes; offline-first persistence</td><td>Vendor lock-in; limited complex queries</td></tr>
       <tr><td><strong style="color:var(--white);">Ahmad et al., 2024</strong> [16]</td><td>Cross-platform mobile frameworks</td><td>React Native ~85–90% native perf; 60% dev-time saving</td><td>Bridge overhead in animation-heavy UIs</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <div class="card fade d4" style="border-left:3px solid var(--blue);padding:10px 16px;margin-top:4px;">
     <span style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);">Gap Identified</span>
     <span style="font-size:13px;color:var(--muted);margin-left:10px;">No existing free tool combines AI insights, expense tracking, visual reports, and financial education in one cross-platform app without bank linking.</span>
@@ -419,7 +458,7 @@ H`<section class="slide">
       </div>
       <div class="card" style="padding:10px 16px;display:flex;align-items:center;gap:12px;">
         <div style="width:8px;height:8px;background:var(--blue);border-radius:50%;flex-shrink:0;box-shadow:0 0 8px var(--glow);"></div>
-        <div><div style="font-size:12px;font-weight:700;color:var(--blue);">spendwisev2.vercel.app</div><div style="font-size:11px;color:var(--muted);">github.com/lekhanpro/spendwisev2</div></div>
+        <div><div style="font-size:12px;font-weight:700;color:var(--blue);"><a href="https://spendwisev2.vercel.app" target="_blank" rel="noopener">spendwisev2.vercel.app</a></div><div style="font-size:11px;color:var(--muted);">github.com/lekhanpro/spendwisev2</div></div>
       </div>
     </div>
   </div>
@@ -429,22 +468,22 @@ H`<section class="slide">
 H`<section class="slide" style="align-content:start;padding-top:clamp(72px,7vh,90px);">
   <span class="kicker fade d1">Slide 08</span>
   <h2 class="fade d2" style="margin-bottom:10px;">System Architecture</h2>
-  <div class="fade d3" style="width:100%;">
-    <svg viewBox="0 0 960 370" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" font-family="Inter,system-ui,sans-serif">
+  <div class="hscroll fade d3">
+    <svg class="arch" role="group" aria-label="System architecture diagram" viewBox="0 0 960 370" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif">
       <defs>
         <marker id="ab" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#3b82f6"/></marker>
         <marker id="aw" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#8aa4be"/></marker>
         <marker id="at" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#14b8a6"/></marker>
       </defs>
       <!-- USER -->
-      <rect x="380" y="2" width="200" height="34" rx="4" fill="#3b82f6"/>
-      <text x="480" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="#1a3a5c">USER</text>
-      <text x="480" y="29" text-anchor="middle" font-size="8" fill="#1e293b">Android · iOS · Web Browser</text>
+      <rect x="380" y="2" width="200" height="34" rx="4" fill="#2563eb"/>
+      <text x="480" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">USER</text>
+      <text x="480" y="29" text-anchor="middle" font-size="8" fill="#fff">Android · iOS · Web Browser</text>
       <line x1="480" y1="36" x2="480" y2="50" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#ab)"/>
       <!-- REACT NATIVE -->
       <rect x="160" y="52" width="640" height="36" rx="4" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.4)" stroke-width="1.5"/>
       <text x="480" y="67" text-anchor="middle" font-size="11" font-weight="800" fill="#1a3a5c">React Native 0.76 + Expo SDK 52</text>
-      <text x="480" y="81" text-anchor="middle" font-size="8" fill="#5a6b7e">TypeScript · Expo Router · Context API · AsyncStorage · react-native-chart-kit</text>
+      <text x="480" y="81" text-anchor="middle" font-size="8" fill="#475569">TypeScript · Expo Router · Context API · AsyncStorage · react-native-chart-kit</text>
       <!-- fan lines -->
       <polyline points="480,88 480,104 55,104 55,118" fill="none" stroke="rgba(26,58,92,.25)" stroke-width="1" marker-end="url(#aw)"/>
       <polyline points="480,88 480,104 207,104 207,118" fill="none" stroke="rgba(26,58,92,.25)" stroke-width="1" marker-end="url(#aw)"/>
@@ -453,50 +492,50 @@ H`<section class="slide" style="align-content:start;padding-top:clamp(72px,7vh,9
       <polyline points="480,88 480,104 752,104 752,118" fill="none" stroke="rgba(26,58,92,.25)" stroke-width="1" marker-end="url(#aw)"/>
       <polyline points="480,88 480,104 905,104 905,118" fill="none" stroke="rgba(26,58,92,.25)" stroke-width="1" marker-end="url(#aw)"/>
       <!-- 6 modules -->
-      ${[[0,'Dashboard','Balance·Charts','Recent Txns',55],[148,'Transactions','Add·Edit·Delete','Categories',207],[300,'Budget','Cat. Limits','Progress·Alerts',360],[548,'Goals','Target·Deadline','Progress',600],[700,'Reports','Pie·Bar Charts','Weekly/Monthly',752],[852,'Settings','Currency·Theme','Notifications',905]].map(([x,t,s1,s2,cx])=>`<rect x="${x}" y="118" width="112" height="44" rx="3" fill="rgba(26,58,92,.06)" stroke="rgba(59,130,246,.2)" stroke-width="1"/><text x="${cx}" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${t}</text><text x="${cx}" y="147" text-anchor="middle" font-size="7" fill="#64748b">${s1}</text><text x="${cx}" y="157" text-anchor="middle" font-size="7" fill="#64748b">${s2}</text>`).join('')}
+      ${[[0,'Dashboard','Balance·Charts','Recent Txns',55],[148,'Transactions','Add·Edit·Delete','Categories',207],[300,'Budget','Cat. Limits','Progress·Alerts',360],[548,'Goals','Target·Deadline','Progress',600],[700,'Reports','Pie·Bar Charts','Weekly/Monthly',752],[852,'Settings','Currency·Theme','Notifications',905]].map(([x,t,s1,s2,cx])=>`<rect x="${x}" y="118" width="112" height="44" rx="3" fill="rgba(26,58,92,.06)" stroke="rgba(59,130,246,.2)" stroke-width="1"/><text x="${cx}" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${t}</text><text x="${cx}" y="147" text-anchor="middle" font-size="7" fill="#475569">${s1}</text><text x="${cx}" y="157" text-anchor="middle" font-size="7" fill="#475569">${s2}</text>`).join('')}
       <!-- bus to Firebase -->
       ${[55,207,360,600,752,905].map(cx=>`<polyline points="${cx},162 ${cx},188 480,188" fill="none" stroke="rgba(26,58,92,.18)" stroke-width="1"/>`).join('')}
       <line x1="480" y1="188" x2="480" y2="200" stroke="rgba(59,130,246,.5)" stroke-width="1.5" marker-end="url(#ab)"/>
       <!-- FIREBASE -->
-      <rect x="8" y="202" width="620" height="74" rx="4" fill="rgba(59,130,246,.08)" stroke="rgba(59,130,246,.35)" stroke-width="1.5"/>
+      <rect x="8" y="202" width="620" height="84" rx="4" fill="rgba(59,130,246,.08)" stroke="rgba(59,130,246,.35)" stroke-width="1.5"/>
       <text x="20" y="215" font-size="8" font-weight="800" letter-spacing="2" fill="#1a3a5c">FIREBASE BACKEND</text>
       <rect x="16" y="220" width="130" height="48" rx="3" fill="rgba(26,58,92,.06)" stroke="rgba(59,130,246,.3)" stroke-width="1"/>
       <text x="81" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">Firebase Auth</text>
-      <text x="81" y="249" text-anchor="middle" font-size="7" fill="#64748b">OAuth 2.0 · Google Sign-In</text>
-      <text x="81" y="260" text-anchor="middle" font-size="7" fill="#64748b">Email/Password · TLS 1.3</text>
+      <text x="81" y="249" text-anchor="middle" font-size="7" fill="#475569">OAuth 2.0 · Google Sign-In</text>
+      <text x="81" y="260" text-anchor="middle" font-size="7" fill="#475569">Email/Password · TLS 1.3</text>
       <line x1="146" y1="244" x2="162" y2="244" stroke="#3b82f6" stroke-width="1" marker-end="url(#ab)"/>
       <rect x="164" y="220" width="148" height="48" rx="3" fill="rgba(26,58,92,.06)" stroke="rgba(59,130,246,.4)" stroke-width="1.5"/>
       <text x="238" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">Realtime Database</text>
-      <text x="238" y="249" text-anchor="middle" font-size="7" fill="#64748b">NoSQL · Per-user isolation</text>
-      <text x="238" y="260" text-anchor="middle" font-size="7" fill="#64748b">Sync &lt;200ms · Offline-first</text>
+      <text x="238" y="249" text-anchor="middle" font-size="7" fill="#475569">NoSQL · Per-user isolation</text>
+      <text x="238" y="260" text-anchor="middle" font-size="7" fill="#475569">Sync &lt;200ms · Offline-first</text>
       <line x1="312" y1="244" x2="328" y2="244" stroke="#3b82f6" stroke-width="1" marker-end="url(#ab)"/>
       <rect x="330" y="220" width="130" height="48" rx="3" fill="rgba(26,58,92,.06)" stroke="rgba(59,130,246,.2)" stroke-width="1"/>
       <text x="395" y="237" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">Security Rules</text>
-      <text x="395" y="249" text-anchor="middle" font-size="7" fill="#64748b">auth.uid == userId</text>
-      <text x="395" y="260" text-anchor="middle" font-size="7" fill="#64748b">GDPR-aligned</text>
+      <text x="395" y="249" text-anchor="middle" font-size="7" fill="#475569">auth.uid == userId</text>
+      <text x="395" y="260" text-anchor="middle" font-size="7" fill="#475569">GDPR-aligned</text>
       <rect x="12" y="270" width="608" height="12" rx="2" fill="rgba(59,130,246,.06)"/>
-      <text x="316" y="280" text-anchor="middle" font-size="7" fill="#64748b" font-weight="600">/users/{uid}/transactions · /budgets · /goals · /settings</text>
+      <text x="316" y="280" text-anchor="middle" font-size="7" fill="#475569" font-weight="600">/users/{uid}/transactions · /budgets · /goals · /settings</text>
       <!-- Notifications -->
       <rect x="640" y="202" width="140" height="74" rx="4" fill="rgba(20,184,166,.08)" stroke="rgba(20,184,166,.4)" stroke-width="1.5"/>
-      <text x="710" y="215" text-anchor="middle" font-size="8" font-weight="800" letter-spacing="1.5" fill="#2dd4bf">NOTIFICATIONS</text>
+      <text x="710" y="215" text-anchor="middle" font-size="8" font-weight="800" letter-spacing="1.5" fill="#0a6b5e">NOTIFICATIONS</text>
       <text x="710" y="228" text-anchor="middle" font-size="8" font-weight="600" fill="#1e293b">Expo Notifications</text>
-      <text x="710" y="241" text-anchor="middle" font-size="7" fill="#64748b">Budget Alert 80% / 100%</text>
-      <text x="710" y="253" text-anchor="middle" font-size="7" fill="#64748b">Daily Reminder 8 PM</text>
-      <text x="710" y="265" text-anchor="middle" font-size="7" fill="#64748b">Weekly AI Summary</text>
+      <text x="710" y="241" text-anchor="middle" font-size="7" fill="#475569">Budget Alert 80% / 100%</text>
+      <text x="710" y="253" text-anchor="middle" font-size="7" fill="#475569">Daily Reminder 8 PM</text>
+      <text x="710" y="265" text-anchor="middle" font-size="7" fill="#475569">Weekly AI Summary</text>
       <line x1="628" y1="235" x2="638" y2="235" stroke="#14b8a6" stroke-width="1" marker-end="url(#at)"/>
       <!-- Deploy -->
       <rect x="794" y="202" width="156" height="74" rx="4" fill="rgba(26,58,92,.05)" stroke="rgba(26,58,92,.2)" stroke-width="1"/>
-      <text x="872" y="215" text-anchor="middle" font-size="7.5" font-weight="800" letter-spacing="1" fill="#64748b">DEPLOY / CI-CD</text>
+      <text x="872" y="215" text-anchor="middle" font-size="7.5" font-weight="800" letter-spacing="1" fill="#475569">DEPLOY / CI-CD</text>
       <text x="872" y="230" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">EAS Build → APK/AAB</text>
       <text x="872" y="244" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">Vercel · GitHub Actions</text>
-      <text x="872" y="258" text-anchor="middle" font-size="7" fill="#64748b">Web PWA · CI/CD Pipeline</text>
+      <text x="872" y="258" text-anchor="middle" font-size="7" fill="#475569">Web PWA · CI/CD Pipeline</text>
       <!-- AI layer connector -->
-      <polyline points="238,284 238,305 480,305 480,316" fill="none" stroke="rgba(59,130,246,.3)" stroke-width="1" marker-end="url(#ab)"/>
+      <polyline points="238,286 238,305 480,305 480,316" fill="none" stroke="rgba(59,130,246,.3)" stroke-width="1" marker-end="url(#ab)"/>
       <!-- AI LAYER -->
       <rect x="8" y="318" width="942" height="46" rx="4" fill="rgba(26,58,92,.1)" stroke="rgba(26,58,92,.3)" stroke-width="1.5"/>
       <text x="20" y="330" font-size="7.5" font-weight="800" letter-spacing="2.5" fill="#1a3a5c">AI &amp; INTELLIGENCE LAYER</text>
-      ${[['8','Groq API','REST·JSON',58],['140','LLaMA 3.3 70B','Meta·70B',204],['292','Health Score','0–100·Goals',355],['440','Recommendations','Personalised',508],['600','Weekly Summary','Mon 9AM·Push',665],['752','Investment Edu.','SIP·ELSS·PPF·NPS',835]].map(([x,t,s,cx],i,arr)=>`<rect x="${x}" y="333" width="${i===arr.length-1?'168':'126'}" height="26" rx="2" fill="rgba(26,58,92,.08)" stroke="rgba(26,58,92,.25)" stroke-width="1"/><text x="${cx}" y="344" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1a3a5c">${t}</text><text x="${cx}" y="354" text-anchor="middle" font-size="7" fill="#5a6b7e">${s}</text>`).join('')}
-      ${[134,286,436,596,748].map(x=>`<line x1="${x}" y1="346" x2="${+x+8}" y2="346" stroke="#3b82f6" stroke-width="1" marker-end="url(#ab)"/>`).join('')}
+      ${[['8','Groq API','REST·JSON',71],['140','LLaMA 3.3 70B','Meta·70B',203],['292','Health Score','0–100·Goals',355],['440','Recommendations','Personalised',503],['600','Weekly Summary','Mon 9AM·Push',663],['752','Investment Edu.','SIP·ELSS·PPF·NPS',836]].map(([x,t,s,cx],i,arr)=>`<rect x="${x}" y="333" width="${i===arr.length-1?'168':'126'}" height="26" rx="2" fill="rgba(26,58,92,.08)" stroke="rgba(26,58,92,.25)" stroke-width="1"/><text x="${cx}" y="344" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1a3a5c">${t}</text><text x="${cx}" y="354" text-anchor="middle" font-size="7" fill="#475569">${s}</text>`).join('')}
+      ${[[134,140],[266,292],[418,440],[566,600],[726,752]].map(([x,to])=>`<line x1="${x}" y1="346" x2="${to}" y2="346" stroke="#3b82f6" stroke-width="1" marker-end="url(#ab)"/>`).join('')}
     </svg>
   </div>
   <p class="lead fade d4" style="font-size:12px;color:var(--muted);margin-top:4px;">Overall workflow: User → React Native UI → Firebase backend → AI layer → personalised insights delivered back to user in real time.</p>
@@ -506,8 +545,8 @@ H`<section class="slide" style="align-content:start;padding-top:clamp(72px,7vh,9
 H`<section class="slide">
   <span class="kicker fade d1">Slide 09</span>
   <h2 class="fade d2">Methodology / Working Principle</h2>
-  <div class="fade d3" style="width:100%;margin-top:6px;">
-    <svg viewBox="0 0 960 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" font-family="Inter,system-ui,sans-serif">
+  <div class="hscroll fade d3" style="margin-top:6px;">
+    <svg class="arch" role="group" aria-label="Methodology steps diagram" viewBox="0 0 960 130" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif">
       <defs><marker id="mw" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#3b82f6"/></marker></defs>
       ${[['01','Requirements','Identified need for integrated\nfinance app for students',0],['02','UI / UX Design','Wireframed all screens:\nlogin · dashboard · reports',1],['03','Frontend Build','React Native + Expo Router\nTypeScript modules',2],['04','Backend','Firebase Auth + Realtime DB\nper-user cloud sync',3],['05','AI Integration','Groq API → LLaMA 3.3 70B\nhealth scoring + advice',4],['06','Test &amp; Deploy','EAS APK · Vercel web\nGitHub Actions CI/CD',5]].map(([n,t,d,i])=>{
         const x=i*160+8, cx=x+72;
@@ -516,13 +555,13 @@ H`<section class="slide">
         return `<rect x="${x}" y="4" width="144" height="122" rx="6" fill="rgba(26,58,92,.06)" stroke="${c}" stroke-width="1.5"/>
         <rect x="${x}" y="4" width="144" height="28" rx="6" fill="${c}" opacity=".25"/>
         <rect x="${x}" y="26" width="144" height="6" fill="${c}" opacity=".15"/>
-        <text x="${cx}" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="${c}">${n} · ${t}</text>
-        ${d.split('\n').map((line,li)=>`<text x="${cx}" y="${52+li*18}" text-anchor="middle" font-size="11" fill="#1e293b">${line}</text>`).join('')}`;
+        <text x="${cx}" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="#1a3a5c">${n} · ${t}</text>
+        ${d.split('\n').map((line,li)=>`<text x="${cx}" y="${52+li*18}" text-anchor="middle" font-size="9.5" fill="#1e293b">${line}</text>`).join('')}`;
       }).join('')}
       ${[0,1,2,3,4].map(i=>`<line x1="${i*160+153}" y1="65" x2="${i*160+168}" y2="65" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#mw)"/>`).join('')}
     </svg>
   </div>
-  <div class="fade d4" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px;">
+  <div class="grid3 fade d4" style="gap:10px;margin-top:8px;">
     <div class="card" style="padding:12px 16px;border-left:3px solid #3b82f6;"><p style="font-size:12.5px;"><strong style="color:var(--white);">Phase 1 — Plan:</strong> Requirements gathering, SMART objectives, tech stack selection, UI wireframes.</p></div>
     <div class="card" style="padding:12px 16px;border-left:3px solid #8b5cf6;"><p style="font-size:12.5px;"><strong style="color:var(--white);">Phase 2 — Build:</strong> React Native modules, Firebase integration, Groq AI wiring, Expo notifications.</p></div>
     <div class="card" style="padding:12px 16px;border-left:3px solid #22d3ee;"><p style="font-size:12.5px;"><strong style="color:var(--white);">Phase 3 — Ship:</strong> EAS Android APK, Vercel web PWA, GitHub Actions CI/CD, pilot user testing.</p></div>
@@ -557,20 +596,20 @@ H`<section class="slide">
 H`<section class="slide">
   <span class="kicker fade d1">Slide 11</span>
   <h2 class="fade d2" style="margin-bottom:16px;">App Screenshots</h2>
-  <div class="fade d3" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;height:calc(100vh - 260px);">
+  <div class="shots fade d3">
     ${[['dashboard','Dashboard','Balance · Income · Expenses · Recent Transactions'],['transactions','Transactions','Add · Edit · Delete · Categories · Notes'],['budget','Budget','Category Limits · Progress Bars · Alerts'],['reports','Reports','Pie Charts · Bar Charts · Weekly / Monthly']].map(([n,l,d])=>`
-    <div style="display:flex;flex-direction:column;border:1px solid rgba(59,130,246,.2);border-radius:8px;overflow:hidden;height:100%;">
-      <div style="flex:1;min-height:0;background:rgba(240,244,248,.95);position:relative;">
-        <img src="assets/screenshots/${n}.png" alt="${l}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div style="display:flex;flex-direction:column;border:1px solid rgba(59,130,246,.2);border-radius:8px;overflow:hidden;">
+      <div class="shot" style="background:rgba(240,244,248,.95);position:relative;">
+        <img src="assets/screenshots/${n}.png" alt="SpendWise app, ${l} screen" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--blue);font-size:11px;font-weight:700;text-transform:uppercase;"><div style="font-size:28px;">📱</div>${l}</div>
       </div>
-      <div style="padding:10px 14px;background:rgba(59,130,246,.07);border-top:1px solid rgba(59,130,246,.15);flex-shrink:0;">
+      <div style="padding:10px 14px;background:rgba(59,130,246,.07);border-top:1px solid rgba(59,130,246,.15);flex:1;">
         <div style="font-weight:800;font-size:13px;color:var(--white);">${l}</div>
         <div style="font-size:11px;color:var(--muted);margin-top:3px;">${d}</div>
       </div>
     </div>`).join('')}
   </div>
-  <p class="fade d4" style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;">Live at <strong style="color:var(--blue);">spendwisev2.vercel.app</strong> &nbsp;·&nbsp; APK at <strong style="color:var(--blue);">github.com/lekhanpro/spendwisev2/releases</strong></p>
+  <p class="fade d4" style="font-size:11px;color:var(--muted);margin-top:8px;text-align:center;">Live at <strong style="color:var(--blue);"><a href="https://spendwisev2.vercel.app" target="_blank" rel="noopener">spendwisev2.vercel.app</a></strong> &nbsp;·&nbsp; APK at <strong style="color:var(--blue);">github.com/lekhanpro/spendwisev2/releases</strong></p>
 </section>`,
 
 // ── 12. TESTING & VALIDATION ──────────────────────────────────────────────
@@ -580,9 +619,9 @@ H`<section class="slide">
   <p class="lead fade d3" style="font-size:15px;">Pilot testing with 5 early adopters over 4 weeks. All three project objectives validated against quantifiable results.</p>
   <div class="grid4 fade d4">
     <div class="card stat" style="border-top:2px solid var(--blue);"><div class="num">187<small style="font-size:16px;font-weight:600;">ms</small></div><b>Sync Latency</b><p>Avg cross-device sync — target was &lt;200ms. ✓ Passed</p></div>
-    <div class="card stat" style="border-top:2px solid #22d3ee;"><div class="num" style="color:#22d3ee;">100%</div><b>Offline Sync</b><p>47/47 offline transactions synced with zero data loss. ✓ Passed</p></div>
+    <div class="card stat" style="border-top:2px solid #22d3ee;"><div class="num" style="color:#0e7490;">100%</div><b>Offline Sync</b><p>47/47 offline transactions synced with zero data loss. ✓ Passed</p></div>
     <div class="card stat" style="border-top:2px solid var(--teal);"><div class="num" style="color:var(--teal);">8.3<small style="font-size:16px;font-weight:600;">s</small></div><b>Entry Speed</b><p>Avg expense log time vs 90s+ on spreadsheets. ✓ 10× faster</p></div>
-    <div class="card stat" style="border-top:2px solid var(--indigo);"><div class="num" style="color:#a78bfa;">4.2<small style="font-size:16px;font-weight:600;">/5</small></div><b>AI Rating</b><p>User satisfaction for AI-generated financial advice. ✓ Passed</p></div>
+    <div class="card stat" style="border-top:2px solid var(--indigo);"><div class="num" style="color:var(--violet);">4.2<small style="font-size:16px;font-weight:600;">/5</small></div><b>AI Rating</b><p>User satisfaction for AI-generated financial advice. ✓ Passed</p></div>
   </div>
   <div class="grid3 fade d4" style="margin-top:4px;">
     <div class="card" style="border-left:3px solid var(--blue);padding:12px 16px;">
@@ -646,11 +685,11 @@ H`<section class="slide">
     </div>
     <div class="card type" style="border-top:2px solid var(--teal);">
       <div><div class="num" style="color:var(--teal);">Cost</div><h3>Effectiveness</h3><p style="margin-top:8px;">100% free — no subscription, no paywalls. Open-source MIT licence enables community maintenance and forking. Serverless backend keeps operating costs near zero.</p></div>
-      <div class="tagrow"><span class="tag" style="border-color:rgba(20,184,166,.4);color:#2dd4bf;">100% Free</span><span class="tag" style="border-color:rgba(20,184,166,.4);color:#2dd4bf;">MIT Licence</span></div>
+      <div class="tagrow"><span class="tag" style="border-color:rgba(20,184,166,.4);color:var(--teal);">100% Free</span><span class="tag" style="border-color:rgba(20,184,166,.4);color:var(--teal);">MIT Licence</span></div>
     </div>
     <div class="card type" style="border-top:2px solid var(--indigo);">
-      <div><div class="num" style="color:#a78bfa;">Env</div><h3>Considerations</h3><p style="margin-top:8px;">Cloud-native, serverless Firebase backend — minimal carbon footprint. No physical hardware. Privacy-first design: no bank linking, full per-user data isolation (GDPR-aligned).</p></div>
-      <div class="tagrow"><span class="tag" style="border-color:rgba(99,102,241,.4);color:#a78bfa;">Privacy-First</span><span class="tag" style="border-color:rgba(99,102,241,.4);color:#a78bfa;">Serverless</span></div>
+      <div><div class="num" style="color:var(--violet);">Env</div><h3>Considerations</h3><p style="margin-top:8px;">Cloud-native, serverless Firebase backend — minimal carbon footprint. No physical hardware. Privacy-first design: no bank linking, full per-user data isolation (GDPR-aligned).</p></div>
+      <div class="tagrow"><span class="tag" style="border-color:rgba(99,102,241,.4);color:var(--violet);">Privacy-First</span><span class="tag" style="border-color:rgba(99,102,241,.4);color:var(--violet);">Serverless</span></div>
     </div>
   </div>
   <div class="grid2 fade d4" style="gap:12px;margin-top:4px;">
@@ -686,10 +725,10 @@ H`<section class="slide">
       </div>
       <div class="card" style="padding:14px 16px;">
         <div style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Feature Comparison</div>
-        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px;">
-          <div style="color:var(--muted);font-weight:700;font-size:10px;">Feature</div>
-          ${['SpendWise','Mint','YNAB','Pennywise'].map(a=>`<div style="color:${a==='SpendWise'?'var(--blue-xl)':'var(--muted)'};font-weight:700;font-size:10px;">${a}</div>`).join('')}
-          ${[['AI Insights','✓','✗','✗','✓'],['Free','✓','✓','Paid','✗'],['Offline Mode','✓','✗','✓','✗'],['No Bank Link','✓','✗','✓','✗'],['Education','✓','✗','✗','✗']].map(([f,...v])=>`<div style="padding:3px 0;border-top:1px solid rgba(26,58,92,.08);font-size:10px;color:var(--muted);">${f}</div>${v.map((val,i)=>`<div style="padding:3px 0;border-top:1px solid rgba(26,58,92,.08);font-size:11px;font-weight:700;color:${i===0?'var(--blue-l)':val==='✓'?'var(--muted)':'#475569'};">${val}</div>`).join('')}`).join('')}
+        <div role="table" aria-label="Feature Comparison" style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px;">
+          <div role="row" style="display:contents;"><div role="columnheader" style="color:var(--muted);font-weight:700;font-size:10px;">Feature</div>
+          ${['SpendWise','Mint','YNAB','Pennywise'].map(a=>`<div role="columnheader" style="color:${a==='SpendWise'?'var(--blue-xl)':'var(--muted)'};font-weight:700;font-size:10px;">${a}</div>`).join('')}</div>
+          ${[['AI Insights','✓','✗','✗','✓'],['Free','✓','✓','Paid','✗'],['Offline Mode','✓','✗','✓','✗'],['No Bank Link','✓','✗','✓','✗'],['Education','✓','✗','✗','✗']].map(([f,...v])=>`<div role="row" style="display:contents;"><div role="rowheader" style="padding:3px 0;border-top:1px solid rgba(26,58,92,.08);font-size:10px;color:var(--muted);">${f}</div>${v.map((val,i)=>`<div role="cell" style="padding:3px 0;border-top:1px solid rgba(26,58,92,.08);font-size:11px;font-weight:700;color:${i===0?'var(--blue-l)':val==='✓'?'var(--muted)':'#475569'};">${val}</div>`).join('')}</div>`).join('')}
         </div>
       </div>
     </div>
@@ -702,11 +741,11 @@ H`<section class="slide">
   <h2 class="fade d2">Future Scope</h2>
   <div class="grid3 fade d3">
     <div class="card" style="border-top:2px solid var(--blue);"><div class="tag">Banking</div><h4 style="margin-top:9px;">Bank Integration</h4><p>Open Banking APIs (Plaid/Yodlee) for automatic import — eliminates manual entry entirely.</p></div>
-    <div class="card" style="border-top:2px solid var(--indigo);"><div class="tag" style="border-color:rgba(99,102,241,.4);color:#a78bfa;">ML</div><h4 style="margin-top:9px;">Expense Prediction</h4><p>ML models to forecast cash flow, detect anomalies, and warn about upcoming overspend.</p></div>
-    <div class="card" style="border-top:2px solid var(--cyan);"><div class="tag" style="border-color:rgba(34,211,238,.4);color:var(--cyan);">Social</div><h4 style="margin-top:9px;">Shared Budgets</h4><p>Family / group budget sharing with real-time co-sync — ideal for roommates or couples.</p></div>
-    <div class="card" style="border-top:2px solid var(--teal);"><div class="tag" style="border-color:rgba(20,184,166,.4);color:#2dd4bf;">Platform</div><h4 style="margin-top:9px;">iOS Support</h4><p>Extend EAS builds to iOS App Store distribution; Safari PWA enhancements.</p></div>
-    <div class="card" style="border-top:2px solid #f59e0b;"><div class="tag" style="border-color:rgba(245,158,11,.4);color:#fcd34d;">UX</div><h4 style="margin-top:9px;">Voice Entry</h4><p>Speech recognition for hands-free expense logging — "Add ₹200 for lunch food".</p></div>
-    <div class="card" style="border-top:2px solid #ec4899;"><div class="tag" style="border-color:rgba(236,72,153,.4);color:#f9a8d4;">Engagement</div><h4 style="margin-top:9px;">Gamification</h4><p>Badges, streaks, and savings challenges to sustain motivation and healthy habits.</p></div>
+    <div class="card" style="border-top:2px solid var(--indigo);"><div class="tag" style="border-color:rgba(99,102,241,.4);color:var(--violet);">ML</div><h4 style="margin-top:9px;">Expense Prediction</h4><p>ML models to forecast cash flow, detect anomalies, and warn about upcoming overspend.</p></div>
+    <div class="card" style="border-top:2px solid var(--cyan);"><div class="tag" style="border-color:rgba(34,211,238,.4);color:var(--teal);">Social</div><h4 style="margin-top:9px;">Shared Budgets</h4><p>Family / group budget sharing with real-time co-sync — ideal for roommates or couples.</p></div>
+    <div class="card" style="border-top:2px solid var(--teal);"><div class="tag" style="border-color:rgba(20,184,166,.4);color:var(--teal);">Platform</div><h4 style="margin-top:9px;">iOS Support</h4><p>Extend EAS builds to iOS App Store distribution; Safari PWA enhancements.</p></div>
+    <div class="card" style="border-top:2px solid #f59e0b;"><div class="tag" style="border-color:rgba(245,158,11,.4);color:#92400e;">UX</div><h4 style="margin-top:9px;">Voice Entry</h4><p>Speech recognition for hands-free expense logging — "Add ₹200 for lunch food".</p></div>
+    <div class="card" style="border-top:2px solid #ec4899;"><div class="tag" style="border-color:rgba(236,72,153,.4);color:#9d174d;">Engagement</div><h4 style="margin-top:9px;">Gamification</h4><p>Badges, streaks, and savings challenges to sustain motivation and healthy habits.</p></div>
   </div>
   <div class="card fade d4" style="padding:10px 16px;margin-top:4px;border-left:3px solid var(--blue);">
     <div style="display:flex;flex-wrap:wrap;gap:20px;font-size:12px;color:var(--muted);">
@@ -745,7 +784,7 @@ H`<section class="slide">
       </div>
       <div class="card" style="padding:10px 16px;display:flex;align-items:center;gap:12px;">
         <div style="width:8px;height:8px;background:var(--blue);border-radius:50%;box-shadow:0 0 8px var(--glow);flex-shrink:0;"></div>
-        <div><div style="font-size:13px;font-weight:700;color:var(--blue);">spendwisev2.vercel.app</div><div style="font-size:11px;color:var(--muted);">github.com/lekhanpro/spendwisev2</div></div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--blue);"><a href="https://spendwisev2.vercel.app" target="_blank" rel="noopener">spendwisev2.vercel.app</a></div><div style="font-size:11px;color:var(--muted);">github.com/lekhanpro/spendwisev2</div></div>
       </div>
     </div>
   </div>
@@ -763,17 +802,17 @@ H`<section class="slide" style="text-align:center;justify-items:center;backgroun
     </div>
   </div>
   <p class="fade d3" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(14px,1.45vw,20px);color:var(--muted);max-width:640px;margin:0 auto;line-height:1.6;">SpendWise demonstrates that AI-powered financial management can be accessible, intelligent, and free — bridging the gap between technology and financial literacy for every student.</p>
-  <div class="fade d4" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(620px,80vw);margin:0 auto;">
+  <div class="pair fade d4" style="width:min(620px,80vw);margin:0 auto;">
     <div style="border:1px solid rgba(59,130,246,.25);padding:13px 18px;text-align:center;background:rgba(59,130,246,.06);">
       <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:5px;">Live Application</div>
-      <div style="font-size:13px;font-weight:700;color:var(--white);">spendwisev2.vercel.app</div>
+      <div style="font-size:13px;font-weight:700;color:var(--white);"><a href="https://spendwisev2.vercel.app" target="_blank" rel="noopener">spendwisev2.vercel.app</a></div>
     </div>
     <div style="border:1px solid rgba(59,130,246,.25);padding:13px 18px;text-align:center;background:rgba(59,130,246,.06);">
       <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:5px;">Source Code · MIT</div>
       <div style="font-size:13px;font-weight:700;color:var(--white);">github.com/lekhanpro/spendwisev2</div>
     </div>
   </div>
-  <div class="fade d4" style="border-top:1px solid rgba(255,255,255,.08);padding-top:16px;display:grid;grid-template-columns:1fr auto;gap:32px;width:min(720px,86vw);margin:0 auto;">
+  <div class="credits fade d4" style="border-top:1px solid rgba(255,255,255,.08);padding-top:16px;width:min(720px,86vw);margin:0 auto;">
     <div>
       <div style="font-size:9px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:9px;">Project Team</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 20px;">
@@ -803,6 +842,8 @@ const dotsEl=$('dots'),curEl=$('cur'),totEl=$('tot'),prevBtn=$('prev'),nextBtn=$
 totEl.textContent=roman[total-1]||total;
 els.forEach((_,i)=>{
   const b=document.createElement('button');
+  const h=els[i].querySelector('h1,h2'),name='Slide '+(i+1)+': '+h.textContent.trim();
+  els[i].setAttribute('role','group');els[i].setAttribute('aria-label',name);
   b.type='button';b.ariaLabel='Slide '+(i+1);
   b.onclick=()=>go(i);dotsEl.appendChild(b);
 });
