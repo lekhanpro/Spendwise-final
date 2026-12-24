@@ -6,6 +6,21 @@ presentation and its GitHub Pages landing page.
 ## 🌐 Live Page
 https://lekhanpro.github.io/Spendwise-final/
 
+An 18-slide web version of the deck: the same sections as the PowerPoint below, plus an App
+Screenshots slide. Move with the arrow keys, Space, Page Up / Page Down, the mouse wheel, the
+on-screen arrows or the dots. When a slide is taller than the window, the wheel, Space and the
+Page keys scroll it first.
+
+It is one static file, `index.html`, with images in `assets/` and no build step. Open it in a
+browser, or serve the folder:
+
+```sh
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+Fonts load from Google Fonts; offline, the page falls back to system fonts. GitHub Pages
+publishes the `main` branch.
+
 ## 📊 PowerPoint Deck (template-matched)
 
 The primary deck is built from the official IDPBL template — the template's theme, fonts,
@@ -37,4 +52,4 @@ An alternate glassmorphism finance deck is also kept at
 
 ## 🔗 Links
 - App: [spendwisev2.vercel.app](https://spendwisev2.vercel.app)
-- Source: [github.com/lekhanpro/spendwisev2](https://github.com/lekhanpro/spendwisev2)
+- Source: [github.com/lekhanpro/spendwisev2](https://github.com/lekhanpro/spendwisev2) (currently a private repository, so the link needs access)
