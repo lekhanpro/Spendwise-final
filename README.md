@@ -7,9 +7,9 @@ presentation and its GitHub Pages landing page.
 https://lekhanpro.github.io/Spendwise-final/
 
 An 18-slide web version of the deck: the same sections as the PowerPoint below, plus an App
-Screenshots slide. Move with the arrow keys, Space, Page Up / Page Down, the mouse wheel, the
-on-screen arrows or the dots. When a slide is taller than the window, the wheel, Space and the
-Page keys scroll it first.
+Screenshots slide. Move with the left and right arrow keys, Space, Page Up / Page Down, the mouse
+wheel, the on-screen arrows or the dots (hidden on phones). When a slide is taller than the window,
+the wheel, Space and the Page keys scroll it first.
 
 It is one static file, `index.html`, with images in `assets/` and no build step. Open it in a
 browser, or serve the folder:
